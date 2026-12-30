@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getPublishedCategories,
@@ -7,6 +8,23 @@ import {
 } from "@/server/services/catalogue.service";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  const categories = await getPublishedCategories().catch(() => []);
+  const current = categories.find((c) => c.slug === category);
+  if (!current) return { title: "Category Not Found" };
+
+  return {
+    title: current.nameEn,
+    description: current.descriptionEn || `Browse ${current.nameEn} from Uday Dairy Equipments, Ahmedabad.`,
+    alternates: { canonical: `/products/${category}` },
+  };
+}
 
 export default async function CategoryPage({
   params,

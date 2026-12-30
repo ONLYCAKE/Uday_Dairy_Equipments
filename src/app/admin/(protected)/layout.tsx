@@ -46,6 +46,9 @@ export default async function AdminProtectedLayout({
                 <Link href="/admin/settings" className="block px-3 py-2 rounded-lg hover:bg-white/10">
                   Business Settings
                 </Link>
+                <Link href="/admin/reviews" className="block px-3 py-2 rounded-lg hover:bg-white/10">
+                  Customer Reviews
+                </Link>
                 <Link href="/admin/users" className="block px-3 py-2 rounded-lg hover:bg-white/10">
                   Staff &amp; Users
                 </Link>

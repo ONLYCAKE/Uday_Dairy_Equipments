@@ -24,9 +24,11 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
-  color: var(--brand-primary);
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+    color: var(--brand-primary);
+  }
 }
 
 :focus-visible {

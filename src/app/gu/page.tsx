@@ -20,8 +20,17 @@ export default async function GujaratiHomePage() {
 
   return (
     <div>
-      <section className="bg-white border-b border-[#DCE4E2]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="relative overflow-hidden bg-white border-b border-[#DCE4E2]">
+        <Image
+          src="/brand/hero-bg.jpg"
+          alt=""
+          fill
+          priority
+          aria-hidden="true"
+          className="object-cover object-right opacity-20 pointer-events-none select-none"
+          sizes="100vw"
+        />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
             <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#16745B] bg-[#F6F7F4] px-3 py-1 rounded-full border border-[#DCE4E2]">
               {GU_DICT.hero.badge}
@@ -52,8 +61,8 @@ export default async function GujaratiHomePage() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F6F7F4] border border-[#DCE4E2]">
               <Image
-                src="/brand/history/Manufactre1.jpg"
-                alt="Uday Dairy Equipments"
+                src="/brand/hero-showcase.jpg"
+                alt="Uday Dairy Equipments — Cream Separator, Milk Analyser, Valona, and Milk Can"
                 fill
                 className="object-cover"
                 priority

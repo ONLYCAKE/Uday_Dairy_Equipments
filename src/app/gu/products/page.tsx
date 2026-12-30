@@ -11,6 +11,10 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "પ્રોડક્ટ્સ | ઉદય ડેરી ઇક્વિપમેન્ટ્સ",
   description: "ઉદય ડેરી ઇક્વિપમેન્ટ્સના ડેરી સાધનો અને શ્રેણીઓ જુઓ.",
+  alternates: {
+    canonical: "/gu/products",
+    languages: { en: "/products", gu: "/gu/products" },
+  },
 };
 
 export default async function GujaratiProductsPage({

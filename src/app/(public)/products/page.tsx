@@ -10,6 +10,10 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Products",
   description: "Browse dairy equipment categories and verified products from Uday Dairy Equipments.",
+  alternates: {
+    canonical: "/products",
+    languages: { en: "/products", gu: "/gu/products" },
+  },
 };
 
 export default async function ProductsPage({

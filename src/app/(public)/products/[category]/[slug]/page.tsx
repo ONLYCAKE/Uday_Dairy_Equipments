@@ -49,8 +49,51 @@ export default async function ProductDetailPage({
 
   const primaryMedia = product.media[0];
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://uday-dairy-equipments.netlify.app";
+
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.nameEn,
+            ...(product.sku ? { sku: product.sku } : {}),
+            ...(product.model ? { model: product.model } : {}),
+            category: product.category.nameEn,
+            description: product.summaryEn || `${product.nameEn} from Uday Dairy Equipments, Ahmedabad.`,
+            ...(product.media[0]?.url ? { image: product.media.map((m) => m.url) } : {}),
+            url: `${baseUrl}/products/${product.category.slug}/${product.slug}`,
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+              { "@type": "ListItem", position: 2, name: "Products", item: `${baseUrl}/products` },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: product.category.nameEn,
+                item: `${baseUrl}/products/${product.category.slug}`,
+              },
+              {
+                "@type": "ListItem",
+                position: 4,
+                name: product.nameEn,
+                item: `${baseUrl}/products/${product.category.slug}/${product.slug}`,
+              },
+            ],
+          }),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="text-xs text-[#52646C]">
         <Link href="/" className="hover:underline">Home</Link> /{" "}
         <Link href="/products" className="hover:underline">Products</Link> /{" "}

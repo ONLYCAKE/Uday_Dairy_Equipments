@@ -4,6 +4,10 @@ import { getPublicSettings } from "@/server/services/catalogue.service";
 export const metadata = {
   title: "હોલસેલ પૂછપરછ | ઉદય ડેરી ઇક્વિપમેન્ટ્સ",
   description: "રિટેલર્સ, ડીલરો અને ડેરી વ્યવસાયો માટે બલ્ક સાધનોની પૂછપરછ.",
+  alternates: {
+    canonical: "/gu/wholesale",
+    languages: { en: "/wholesale", gu: "/gu/wholesale" },
+  },
 };
 
 export default async function GujaratiWholesalePage() {

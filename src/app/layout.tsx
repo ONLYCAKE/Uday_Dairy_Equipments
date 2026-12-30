@@ -48,6 +48,35 @@ export default function RootLayout({
       className={`${manrope.variable} ${inter.variable} ${notoGujarati.variable}`}
     >
       <body className="min-h-screen antialiased flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              name: "Uday Dairy Equipments",
+              foundingDate: "1975",
+              url: process.env.NEXT_PUBLIC_SITE_URL || "https://uday-dairy-equipments.netlify.app",
+              telephone: ["+91-9974396581", "+91-9228157871"],
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "48/B, Vijay Plaza, 3, Dayanand Road, in front of Eka Club",
+                addressLocality: "Ahmedabad",
+                addressRegion: "Gujarat",
+                postalCode: "380022",
+                addressCountry: "IN",
+              },
+              openingHoursSpecification: [
+                {
+                  "@type": "OpeningHoursSpecification",
+                  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                  opens: "10:00",
+                  closes: "19:00",
+                },
+              ],
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

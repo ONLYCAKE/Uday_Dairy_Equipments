@@ -4,6 +4,10 @@ import { getPublicSettings } from "@/server/services/catalogue.service";
 export const metadata = {
   title: "Wholesale Enquiries",
   description: "Equipment enquiries for retailers, dealers, and dairy businesses in Gujarat.",
+  alternates: {
+    canonical: "/wholesale",
+    languages: { en: "/wholesale", gu: "/gu/wholesale" },
+  },
 };
 
 export default async function WholesalePage() {
