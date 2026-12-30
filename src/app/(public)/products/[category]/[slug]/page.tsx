@@ -1,0 +1,160 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Phone, MessageSquare } from "lucide-react";
+import {
+  getPublishedProductDetail,
+  getPublicSettings,
+} from "@/server/services/catalogue.service";
+import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
+import { ProductGallery } from "@/components/catalogue/ProductGallery";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string; slug: string }>;
+}): Promise<Metadata> {
+  const { category, slug } = await params;
+  const product = await getPublishedProductDetail(category, slug).catch(() => null);
+  if (!product) return { title: "Product Not Found" };
+
+  return {
+    title: product.nameEn,
+    description:
+      product.summaryEn ||
+      `${product.nameEn} in ${product.category.nameEn} — enquire with Uday Dairy Equipments, Ahmedabad.`,
+    alternates: {
+      canonical: `/products/${category}/${slug}`,
+    },
+  };
+}
+
+export default async function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ category: string; slug: string }>;
+}) {
+  const { category, slug } = await params;
+  const [product, settings] = await Promise.all([
+    getPublishedProductDetail(category, slug).catch(() => null),
+    getPublicSettings().catch(() => ({
+      phonePrimary: "+91 9974396581",
+      whatsappNumber: null,
+    })),
+  ]);
+
+  if (!product) notFound();
+
+  const primaryMedia = product.media[0];
+
+  return (
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-10 space-y-12">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#52646C]">
+        <Link href="/" className="hover:underline">Home</Link> /{" "}
+        <Link href="/products" className="hover:underline">Products</Link> /{" "}
+        <Link href={`/products/${product.category.slug}`} className="hover:underline">
+          {product.category.nameEn}
+        </Link>{" "}
+        / <span className="text-[#153548] font-medium">{product.nameEn}</span>
+      </nav>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        {/* Gallery */}
+        <div className="lg:col-span-6">
+          <ProductGallery media={product.media} />
+        </div>
+
+        {/* Info & Specs */}
+        <div className="lg:col-span-6 space-y-6">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#16745B]">
+              {product.category.nameEn}
+            </span>
+            <h1 className="text-[28px] lg:text-[36px] font-bold text-[#153548] mt-1">
+              {product.nameEn}
+            </h1>
+            {product.model && (
+              <p className="text-sm text-[#52646C] mt-1">Model: {product.model}</p>
+            )}
+            {product.summaryEn && (
+              <p className="text-base text-[#172B36] mt-3 leading-relaxed">
+                {product.summaryEn}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#enquire"
+              className="h-12 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center justify-center"
+            >
+              Request Quotation
+            </a>
+            <a
+              href={`tel:${settings.phonePrimary.replace(/\s+/g, "")}`}
+              className="h-12 px-5 rounded-lg border border-[#153548] text-[#153548] font-semibold text-sm inline-flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" />
+              Call {settings.phonePrimary}
+            </a>
+            {settings.whatsappNumber && (
+              <a
+                href={`https://wa.me/${settings.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  `Hello Uday Dairy Equipments, I am interested in ${product.nameEn}. Please share details and quotation.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-12 px-5 rounded-lg border border-[#16745B] text-[#16745B] font-semibold text-sm inline-flex items-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+            )}
+          </div>
+
+          {/* Verified Specifications */}
+          {product.specs.length > 0 && (
+            <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-hidden">
+              <h2 className="text-base font-bold text-[#153548] px-5 py-3.5 border-b border-[#DCE4E2] bg-[#F6F7F4]">
+                Verified Specifications
+              </h2>
+              <dl className="divide-y divide-[#DCE4E2]">
+                {product.specs.map((spec) => (
+                  <div
+                    key={spec.id}
+                    className="px-5 py-3 grid grid-cols-2 gap-4 text-sm"
+                  >
+                    <dt className="font-medium text-[#52646C]">{spec.labelEn}</dt>
+                    <dd className="text-[#172B36] font-medium">
+                      {spec.valueEn} {spec.unit || ""}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+
+          {product.descriptionEn && (
+            <div className="text-sm text-[#172B36] leading-relaxed whitespace-pre-line">
+              {product.descriptionEn}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Prefilled Quote Form */}
+      <section id="enquire" className="pt-4">
+        <EnquiryForm
+          type="RETAIL"
+          productId={product.id}
+          productName={product.nameEn}
+          phonePrimary={settings.phonePrimary}
+          title={`Request Quotation for ${product.nameEn}`}
+          submitLabel="Request Quotation"
+        />
+      </section>
+    </div>
+  );
+}

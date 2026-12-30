@@ -1,0 +1,50 @@
+{
+  "brandName": "Uday Dairy Equipments",
+  "tagline": "Ahmedabad, Gujarat — Dairy Equipment Showroom",
+  "nav": {
+    "products": "Products",
+    "about": "About",
+    "wholesale": "Wholesale",
+    "service": "Service & Support",
+    "contact": "Contact",
+    "enquire": "Enquire"
+  },
+  "hero": {
+    "badge": "Ahmedabad, Gujarat",
+    "title": "Dairy equipment. Decades of experience.",
+    "subtitle": "Explore cream separators, valonas, milk analysers, and dairy processing essentials for farmers, dairy owners, and wholesale buyers.",
+    "ctaExplore": "Explore Products",
+    "ctaQuote": "Request a Quote"
+  },
+  "pillars": [
+    {
+      "title": "Direct Showroom Guidance",
+      "desc": "Discuss your daily milk volume and setup requirements directly with our Ahmedabad team."
+    },
+    {
+      "title": "Service & Spares Enquiry",
+      "desc": "Submit maintenance or spare-part requests for cream separators, analysers, and dairy machines."
+    },
+    {
+      "title": "Offline Quotation & Bulk Supply",
+      "desc": "Transparent offline quotations tailored for individual farmers, dairies, and wholesale dealers."
+    }
+  ],
+  "categories": {
+    "heading": "Core Equipment Categories",
+    "subheading": "Browse our primary dairy equipment lines.",
+    "viewAll": "View all →",
+    "explore": "Explore category"
+  },
+  "products": {
+    "title": "Dairy Equipment Catalogue",
+    "searchPlaceholder": "Search cream separator, valona, analyser...",
+    "allCategories": "All Categories",
+    "apply": "Apply",
+    "clear": "Clear",
+    "viewDetails": "View Details",
+    "enquire": "Enquire",
+    "noResults": "No matching products found",
+    "noResultsDesc": "Try clearing your filters or contact our Ahmedabad showroom directly."
+  }
+}

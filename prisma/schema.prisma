@@ -1,0 +1,352 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  STAFF
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum EnquiryType {
+  RETAIL
+  WHOLESALE
+  SERVICE
+  GENERAL
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  FOLLOW_UP
+  WON
+  LOST
+  CLOSED
+  RECEIVED
+  ASSESSED
+  IN_PROGRESS
+  REFERRED
+  RESOLVED
+}
+
+enum NotificationState {
+  PENDING
+  SENT
+  FAILED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(STAFF)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  assignedEnquiries Enquiry[]      @relation("AssignedEnquiries")
+  activities        LeadActivity[] @relation("ActorActivities")
+  auditLogs         AuditLog[]     @relation("ActorAuditLogs")
+
+  @@index([email])
+  @@index([role, active])
+}
+
+model Category {
+  id            String            @id @default(cuid())
+  slug          String            @unique
+  nameEn        String
+  nameGu        String?
+  descriptionEn String?
+  descriptionGu String?
+  parentId      String?
+  sortOrder     Int               @default(0)
+  status        PublicationStatus @default(DRAFT)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@index([status, sortOrder])
+}
+
+model Brand {
+  id        String            @id @default(cuid())
+  name      String
+  slug      String            @unique
+  status    PublicationStatus @default(DRAFT)
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  products Product[]
+}
+
+model Product {
+  id                String            @id @default(cuid())
+  categoryId        String
+  brandId           String?
+  sku               String?           @unique
+  slug              String
+  nameEn            String
+  nameGu            String?
+  model             String?
+  summaryEn         String?
+  summaryGu         String?
+  descriptionEn     String?
+  descriptionGu     String?
+  driveType         String?
+  capacityValue     Float?
+  capacityUnit      String?
+  application       String?
+  supportScope      String?
+  publicationStatus PublicationStatus @default(DRAFT)
+  availabilityNote  String?
+  sourceReview      String?
+  reviewedAt        DateTime?
+  reviewedBy        String?
+  publishedAt       DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  category     Category          @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  brand        Brand?            @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  specs        ProductSpec[]
+  media        ProductMedia[]
+  relations    ProductRelation[] @relation("ProductToRelated")
+  relatedBy    ProductRelation[] @relation("RelatedToProduct")
+  enquiries    Enquiry[]
+  enquiryItems EnquiryItem[]
+
+  @@unique([categoryId, slug])
+  @@index([publicationStatus, categoryId])
+  @@index([nameEn])
+}
+
+model ProductSpec {
+  id        String  @id @default(cuid())
+  productId String
+  labelEn   String
+  labelGu   String?
+  valueEn   String
+  valueGu   String?
+  unit      String?
+  sortOrder Int     @default(0)
+  verified  Boolean @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, sortOrder])
+}
+
+model ProductMedia {
+  id          String   @id @default(cuid())
+  productId   String
+  providerKey String   @unique
+  url         String
+  altEn       String
+  altGu       String?
+  type        String   @default("image")
+  sortOrder   Int      @default(0)
+  isApproved  Boolean  @default(false)
+  source      String?
+  createdAt   DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, sortOrder])
+}
+
+model ProductRelation {
+  id               String  @id @default(cuid())
+  productId        String
+  relatedId        String
+  relationshipType String  @default("COMPATIBLE")
+  verified         Boolean @default(false)
+
+  product Product @relation("ProductToRelated", fields: [productId], references: [id], onDelete: Cascade)
+  related Product @relation("RelatedToProduct", fields: [relatedId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, relatedId, relationshipType])
+}
+
+model Customer {
+  id               String   @id @default(cuid())
+  name             String
+  normalizedPhone  String
+  district         String?
+  buyerType        String?
+  businessName     String?
+  marketingConsent Boolean  @default(false)
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  enquiries Enquiry[]
+
+  @@index([normalizedPhone])
+  @@index([name])
+}
+
+model Enquiry {
+  id                    String        @id @default(cuid())
+  reference             String        @unique
+  customerId            String
+  type                  EnquiryType
+  productId             String?
+  customerName          String
+  customerPhone         String
+  customerDistrict      String?
+  customerType          String?
+  businessName          String?
+  requirement           String?
+  source                String        @default("website")
+  campaign              String?
+  idempotencyKey        String?       @unique
+  requestHash           String?
+  status                EnquiryStatus @default(NEW)
+  assignedToId          String?
+  nextFollowUpAt        DateTime?
+  receiptNoticeVersion  String        @default("v1")
+  consentAt             DateTime      @default(now())
+  outcomeReason         String?
+  offlineQuoteReference String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  customer       Customer            @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  product        Product?            @relation(fields: [productId], references: [id], onDelete: SetNull)
+  assignedTo     User?               @relation("AssignedEnquiries", fields: [assignedToId], references: [id], onDelete: SetNull)
+  items          EnquiryItem[]
+  serviceRequest ServiceRequest?
+  activities     LeadActivity[]
+  notifications  NotificationOutbox[]
+
+  @@index([type, status, createdAt])
+  @@index([assignedToId, status])
+  @@index([nextFollowUpAt])
+  @@index([customerId])
+}
+
+model EnquiryItem {
+  id           String  @id @default(cuid())
+  enquiryId    String
+  productId    String?
+  freeText     String?
+  quantity     Int?
+  quantityUnit String?
+
+  enquiry Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
+}
+
+model ServiceRequest {
+  id         String   @id @default(cuid())
+  enquiryId  String   @unique
+  machineType String?
+  brandModel String?
+  issueText  String
+  resolution String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+}
+
+model LeadActivity {
+  id         String         @id @default(cuid())
+  enquiryId  String
+  actorId    String?
+  action     String
+  fromStatus EnquiryStatus?
+  toStatus   EnquiryStatus?
+  note       String?
+  createdAt  DateTime       @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  actor   User?   @relation("ActorActivities", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId, createdAt])
+}
+
+model NotificationOutbox {
+  id                 String            @id @default(cuid())
+  enquiryId          String
+  channel            String
+  event              String
+  state              NotificationState @default(PENDING)
+  attempts           Int               @default(0)
+  nextAttemptAt      DateTime          @default(now())
+  claimedAt          DateTime?
+  providerMessageId  String?
+  lastErrorSanitized String?
+  sentAt             DateTime?
+  createdAt          DateTime          @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+
+  @@unique([enquiryId, channel, event])
+  @@index([state, nextAttemptAt])
+}
+
+model ContentPage {
+  id                String            @id @default(cuid())
+  slug              String            @unique
+  titleEn           String
+  titleGu           String?
+  bodyEn            String
+  bodyGu            String?
+  publicationStatus PublicationStatus @default(DRAFT)
+  reviewedAt        DateTime?
+  revisedAt         DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([publicationStatus, slug])
+}
+
+model SiteSettings {
+  key       String   @id
+  value     String
+  verified  Boolean  @default(false)
+  updatedBy String?
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id               String   @id @default(cuid())
+  actorId          String?
+  action           String
+  entity           String
+  entityId         String
+  redactedMetadata String?
+  createdAt        DateTime @default(now())
+
+  actor User? @relation("ActorAuditLogs", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId, createdAt])
+}
+
+model RateLimitBucket {
+  keyHash     String   @id
+  windowStart DateTime
+  count       Int      @default(1)
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+}
