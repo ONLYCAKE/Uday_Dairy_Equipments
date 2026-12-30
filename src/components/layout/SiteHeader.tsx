@@ -136,17 +136,38 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
           </Link>
         </nav>
 
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-nav-drawer"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE4E2] text-[#153548]"
-        >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Mobile language switcher & menu toggle */}
+        <div className="lg:hidden flex items-center gap-2">
+          <div
+            className="inline-flex items-center gap-1 text-xs px-2 py-1.5 rounded-md border border-[#DCE4E2]"
+            aria-label="Mobile language switcher"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#52646C]" aria-hidden="true" />
+            <Link
+              href={locale === "gu" ? switchHref : pathname}
+              className={locale === "en" ? "font-bold text-[#16745B]" : "text-[#52646C]"}
+            >
+              EN
+            </Link>
+            <span className="text-[#DCE4E2]" aria-hidden="true">|</span>
+            <Link
+              href={locale === "gu" ? pathname : switchHref}
+              className={locale === "gu" ? "font-bold text-[#16745B]" : "text-[#52646C]"}
+            >
+              ગુજ
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE4E2] text-[#153548]"
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}
