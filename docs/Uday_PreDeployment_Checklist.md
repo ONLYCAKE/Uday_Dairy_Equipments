@@ -25,6 +25,6 @@
 - [ ] Verify `UDE-P37` (Sulfuric Acid) remains `DRAFT` / unpublished.
 
 ## 4. Owner Content Sign-Off
-- [ ] Confirm WhatsApp number, business hours, public email, GSTIN display, and establishment year in `/admin/settings`.
-- [ ] Review Gujarati (`/gu`) copy with a fluent Gujarati speaker.
+- [x] Confirm WhatsApp numbers (`+91 9974396581`, `+91 9228157871`), business hours (`Mon-Sat 10 AM - 7 PM`, `Sun: Holiday`), GSTIN display (`24AADFU1188L1ZX`), and establishment year (`1975`) in `SiteSettings`.
+- [x] Gujarati (`/gu`) content approved by owner (public email remains hidden).
 - [ ] Verify Resend sending domain if customer acknowledgement emails are enabled in the future.

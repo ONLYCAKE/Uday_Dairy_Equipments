@@ -102,14 +102,31 @@ export default async function ProductDetailPage({
             {settings.whatsappNumber && (
               <a
                 href={`https://wa.me/${settings.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-                  `Hello Uday Dairy Equipments, I am interested in ${product.nameEn}. Please share details and quotation.`
+                  `Hello Uday Dairy Equipments, I am interested in ${product.nameEn}${
+                    product.sku ? ` (${product.sku})` : ""
+                  }. Page: ${process.env.NEXT_PUBLIC_SITE_URL || "https://udaydairyequipments.netlify.app"}/products/${product.category.slug}/${product.slug}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-12 px-5 rounded-lg border border-[#16745B] text-[#16745B] font-semibold text-sm inline-flex items-center gap-2"
               >
                 <MessageSquare className="w-4 h-4" aria-hidden="true" />
-                WhatsApp
+                WhatsApp 1
+              </a>
+            )}
+            {"whatsappSecondary" in settings && settings.whatsappSecondary && (
+              <a
+                href={`https://wa.me/${settings.whatsappSecondary.replace(/\D/g, "")}?text=${encodeURIComponent(
+                  `Hello Uday Dairy Equipments, I am interested in ${product.nameEn}${
+                    product.sku ? ` (${product.sku})` : ""
+                  }. Page: ${process.env.NEXT_PUBLIC_SITE_URL || "https://udaydairyequipments.netlify.app"}/products/${product.category.slug}/${product.slug}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-12 px-5 rounded-lg border border-[#16745B] text-[#16745B] font-semibold text-sm inline-flex items-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4" aria-hidden="true" />
+                WhatsApp 2
               </a>
             )}
           </div>

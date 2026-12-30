@@ -229,6 +229,7 @@ export async function getPublicSettings() {
       "48/B, Vijay Plaza, 3, Dayanand Rd, in front of Eka Club, Ahmedabad, Gujarat 380022",
     gstin: map.gstin || null,
     whatsappNumber: map.whatsapp_number || process.env.NEXT_PUBLIC_CONFIRMED_WHATSAPP || null,
+    whatsappSecondary: map.whatsapp_secondary || null,
     businessHours: map.business_hours || null,
     emailPublic: map.email_public || null,
     establishedYear: map.established_year || null,

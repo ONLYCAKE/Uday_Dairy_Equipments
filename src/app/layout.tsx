@@ -31,6 +31,10 @@ export const metadata: Metadata = {
   description:
     "Explore cream separators, valonas, milk analysers, milk cans, and dairy processing equipment from Uday Dairy Equipments, Ahmedabad, Gujarat.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  icons: {
+    icon: "/brand/logo.png",
+    apple: "/brand/logo.png",
+  },
 };
 
 export default function RootLayout({
