@@ -78,16 +78,23 @@ export function EnquiryForm({
 
       if (type === "WHOLESALE" && wholesaleQty) {
         const qtyNum = Number(wholesaleQty);
-        if (Number.isFinite(qtyNum) && qtyNum > 0) {
-          payload.items = [
-            {
-              productId: productId || undefined,
-              freeText: requirement || "Wholesale equipment enquiry",
-              quantity: Math.floor(qtyNum),
-              quantityUnit: "units",
-            },
-          ];
+        if (!Number.isInteger(qtyNum) || qtyNum <= 0) {
+          setErrorMsg(
+            isGu
+              ? "જથ્થો પૂર્ણાંક (whole number) હોવો જરૂરી છે."
+              : "Estimated quantity must be a positive whole number."
+          );
+          setSubmitting(false);
+          return;
         }
+        payload.items = [
+          {
+            productId: productId || undefined,
+            freeText: requirement || "Wholesale equipment enquiry",
+            quantity: qtyNum,
+            quantityUnit: "units",
+          },
+        ];
       }
 
       const res = await fetch("/api/v1/enquiries", {

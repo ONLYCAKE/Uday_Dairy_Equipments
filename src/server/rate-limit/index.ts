@@ -20,6 +20,9 @@ export async function checkRateLimit(
   const expiresAt = new Date(now.getTime() + windowSeconds * 1000);
 
   try {
+    // Opportunistically prune expired buckets
+    await db.rateLimitBucket.deleteMany({ where: { expiresAt: { lte: now } } }).catch(() => {});
+
     const existing = await db.rateLimitBucket.findUnique({
       where: { keyHash },
     });

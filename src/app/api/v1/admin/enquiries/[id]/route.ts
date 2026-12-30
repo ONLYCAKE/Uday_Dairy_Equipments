@@ -4,6 +4,16 @@ import { requireAuth } from "@/server/auth/guards";
 import { apiError, apiSuccess } from "@/server/http";
 import { EnquiryStatus, UserRole } from "@prisma/client";
 import { isValidStatusForType } from "@/server/validation/enquiry";
+import { z } from "zod";
+
+const patchEnquirySchema = z.object({
+  status: z.nativeEnum(EnquiryStatus).optional(),
+  assignedToId: z.string().trim().max(64).nullable().optional(),
+  nextFollowUpAt: z.string().datetime().nullable().optional(),
+  offlineQuoteReference: z.string().trim().max(120).nullable().optional(),
+  outcomeReason: z.string().trim().max(500).nullable().optional(),
+  note: z.string().trim().max(2000).nullable().optional(),
+});
 
 export async function GET(
   _req: NextRequest,
@@ -52,10 +62,12 @@ export async function PATCH(
     return apiError("FORBIDDEN", "Access denied to this enquiry", 403);
   }
 
-  const body = await req.json().catch(() => null);
-  if (!body || typeof body !== "object") {
-    return apiError("INVALID_JSON", "Invalid body", 400);
+  const rawBody = await req.json().catch(() => null);
+  const parsed = patchEnquirySchema.safeParse(rawBody);
+  if (!parsed.success) {
+    return apiError("VALIDATION_ERROR", "Invalid enquiry update payload", 400);
   }
+  const body = parsed.data;
 
   // Only OWNER can reassign leads
   if (body.assignedToId !== undefined && actor.role !== UserRole.OWNER) {
