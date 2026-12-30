@@ -25,6 +25,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
   const NAV_LINKS =
     locale === "gu"
       ? [
+          { href: "/gu", label: "હોમ" },
           { href: "/gu/products", label: "પ્રોડક્ટ્સ" },
           { href: "/gu/about", label: "અમારા વિશે" },
           { href: "/gu/wholesale", label: "હોલસેલ" },
@@ -32,6 +33,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
           { href: "/gu/contact", label: "સંપર્ક" },
         ]
       : [
+          { href: "/", label: "Home" },
           { href: "/products", label: "Products" },
           { href: "/about", label: "About" },
           { href: "/wholesale", label: "Wholesale" },
@@ -67,7 +69,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
       {/* Main navbar */}
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-16 lg:h-[76px] flex items-center justify-between gap-4">
         <Link
-          href="/"
+          href={locale === "gu" ? "/gu" : "/"}
           className="flex items-center gap-3 min-h-[44px] focus-visible:outline-[#005FCC]"
         >
           <Image
