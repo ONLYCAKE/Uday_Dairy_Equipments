@@ -27,6 +27,10 @@ export interface CustomerFormValues {
   assignedToId?: string | null;
   notes?: string | null;
   marketingConsent?: boolean;
+  relationshipStatus?: string;
+  relationshipStartYear?: number | null;
+  isStartYearApprox?: boolean;
+  productInterests?: string | null;
 }
 
 export function CustomerFormModal({
@@ -66,6 +70,18 @@ export function CustomerFormModal({
   const [notes, setNotes] = useState(initialData?.notes || "");
   const [marketingConsent, setMarketingConsent] = useState(
     Boolean(initialData?.marketingConsent)
+  );
+  const [relationshipStatus, setRelationshipStatus] = useState(
+    initialData?.relationshipStatus || "PROSPECT"
+  );
+  const [relationshipStartYear, setRelationshipStartYear] = useState(
+    initialData?.relationshipStartYear ? String(initialData.relationshipStartYear) : ""
+  );
+  const [isStartYearApprox, setIsStartYearApprox] = useState(
+    Boolean(initialData?.isStartYearApprox)
+  );
+  const [productInterests, setProductInterests] = useState(
+    initialData?.productInterests || ""
   );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -107,6 +123,10 @@ export function CustomerFormModal({
           ...(isOwner ? { assignedToId } : {}),
           notes,
           marketingConsent,
+          relationshipStatus,
+          relationshipStartYear: relationshipStartYear ? Number(relationshipStartYear) : null,
+          isStartYearApprox,
+          productInterests,
         }),
       });
       const json = await res.json();
@@ -371,6 +391,66 @@ export function CustomerFormModal({
                 onChange={(e) => setNotes(e.target.value)}
                 className="w-full p-3 rounded-lg border border-[#788C91]"
               />
+            </div>
+
+            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#DCE4E2]">
+              <div>
+                <label htmlFor="cust-rel-status" className="block text-xs font-medium text-[#52646C] mb-1">
+                  Relationship Status
+                </label>
+                <select
+                  id="cust-rel-status"
+                  value={relationshipStatus}
+                  onChange={(e) => setRelationshipStatus(e.target.value)}
+                  className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                >
+                  <option value="PROSPECT">Prospect</option>
+                  <option value="ACTIVE">Active</option>
+                  <option value="INACTIVE">Inactive</option>
+                  <option value="UNVERIFIED_HISTORICAL">Unverified Historical</option>
+                  <option value="VERIFIED">Verified</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="cust-rel-year" className="block text-xs font-medium text-[#52646C] mb-1">
+                  Relationship Start Year
+                </label>
+                <input
+                  id="cust-rel-year"
+                  type="number"
+                  min={1975}
+                  max={new Date().getFullYear()}
+                  value={relationshipStartYear}
+                  onChange={(e) => setRelationshipStartYear(e.target.value)}
+                  placeholder="e.g. 2012"
+                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                />
+              </div>
+              <div className="flex items-end pb-2 gap-2">
+                <input
+                  id="cust-rel-approx"
+                  type="checkbox"
+                  checked={isStartYearApprox}
+                  onChange={(e) => setIsStartYearApprox(e.target.checked)}
+                  className="w-4 h-4 rounded border-[#788C91]"
+                />
+                <label htmlFor="cust-rel-approx" className="text-xs text-[#172B36]">
+                  Approximate Year
+                </label>
+              </div>
+              <div className="sm:col-span-3">
+                <label htmlFor="cust-interests" className="block text-xs font-medium text-[#52646C] mb-1">
+                  Product Interests
+                </label>
+                <input
+                  id="cust-interests"
+                  type="text"
+                  value={productInterests}
+                  onChange={(e) => setProductInterests(e.target.value)}
+                  placeholder="e.g. Cream Separator, Milk Analyser"
+                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                />
+              </div>
             </div>
 
             <div className="sm:col-span-2 flex items-center gap-2">

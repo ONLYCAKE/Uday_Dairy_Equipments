@@ -72,6 +72,16 @@ export async function POST(req: NextRequest) {
     return apiError("FORBIDDEN", "Access denied to this customer", 403);
   }
 
+  if (d.enquiryId) {
+    const enq = await db.enquiry.findUnique({
+      where: { id: d.enquiryId },
+      select: { id: true, customerId: true },
+    });
+    if (!enq || enq.customerId !== d.customerId) {
+      return apiError("VALIDATION_ERROR", "Enquiry does not belong to this customer", 400);
+    }
+  }
+
   if (d.quotationId) {
     const qt = await db.quotation.findUnique({
       where: { id: d.quotationId },
@@ -80,8 +90,8 @@ export async function POST(req: NextRequest) {
     if (!qt || qt.customerId !== d.customerId) {
       return apiError("VALIDATION_ERROR", "Quotation does not belong to this customer", 400);
     }
-    if (!["APPROVED", "SENT", "ACCEPTED"].includes(qt.status)) {
-      return apiError("INVALID_STATE", "Only approved/sent/accepted quotations can be converted", 409);
+    if (qt.status !== "ACCEPTED") {
+      return apiError("INVALID_STATE", "Only ACCEPTED quotations can be converted to a sale", 409);
     }
     const existingSale = await db.sale.findUnique({
       where: { quotationId: d.quotationId },
@@ -135,6 +145,9 @@ export async function POST(req: NextRequest) {
 
   const freight = new Prisma.Decimal(d.freightCharges);
   const grandTotal = subtotal.sub(discountTotal).add(taxTotal).add(freight);
+  if (grandTotal.gt(new Prisma.Decimal("9999999999.99"))) {
+    return apiError("VALIDATION_ERROR", "Sale total exceeds maximum supported precision", 400);
+  }
   const ref = `UDE-SL-${new Date().getFullYear()}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 
   const created = await db.$transaction(async (tx) => {

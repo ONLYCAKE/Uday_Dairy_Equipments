@@ -96,6 +96,7 @@ export async function GET(req: NextRequest) {
   const leadSource = sp.get("leadSource")?.trim();
   const district = sp.get("district")?.trim();
   const assignedToId = sp.get("assignedToId")?.trim();
+  const lifecycleStatus = sp.get("lifecycleStatus")?.trim();
   const page = Math.max(1, Number(sp.get("page") || "1"));
   const limit = Math.min(100, Math.max(1, Number(sp.get("limit") || "25")));
 
@@ -132,6 +133,11 @@ export async function GET(req: NextRequest) {
   }
   if (assignedToId && actor.role === UserRole.OWNER) {
     andConditions.push({ assignedToId });
+  }
+  if (lifecycleStatus === "ARCHIVED" || lifecycleStatus === "INACTIVE" || lifecycleStatus === "ACTIVE") {
+    andConditions.push({ lifecycleStatus });
+  } else if (lifecycleStatus !== "ALL") {
+    andConditions.push({ lifecycleStatus: { not: "ARCHIVED" } });
   }
 
   const where: Prisma.CustomerWhereInput =

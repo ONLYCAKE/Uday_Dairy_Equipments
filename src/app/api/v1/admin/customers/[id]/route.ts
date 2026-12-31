@@ -106,12 +106,16 @@ export async function PATCH(
         : {}),
       notes: d.notes || null,
       marketingConsent: d.marketingConsent,
-      relationshipStatus: d.relationshipStatus,
-      relationshipStartYear: d.relationshipStartYear ?? null,
-      isStartYearApprox: d.isStartYearApprox,
-      productInterests: d.productInterests || null,
-      ...(d.referredByCustomerId && d.referredByCustomerId !== id
-        ? { referredByCustomerId: d.referredByCustomerId }
+      ...(body && "relationshipStatus" in body ? { relationshipStatus: d.relationshipStatus } : {}),
+      ...(body && "relationshipStartYear" in body
+        ? { relationshipStartYear: d.relationshipStartYear ?? null }
+        : {}),
+      ...(body && "isStartYearApprox" in body ? { isStartYearApprox: d.isStartYearApprox } : {}),
+      ...(body && "productInterests" in body
+        ? { productInterests: d.productInterests || null }
+        : {}),
+      ...(body && "referredByCustomerId" in body && d.referredByCustomerId !== id
+        ? { referredByCustomerId: d.referredByCustomerId || null }
         : {}),
     },
   });

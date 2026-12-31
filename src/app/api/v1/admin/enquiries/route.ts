@@ -132,6 +132,13 @@ export async function POST(req: NextRequest) {
           assignedToId: true,
         },
       });
+      if (
+        customer &&
+        actor.role === UserRole.STAFF &&
+        customer.assignedToId !== actor.id
+      ) {
+        return apiError("FORBIDDEN", "Customer is assigned to another staff member", 403);
+      }
       if (!customer) {
         return apiError("NOT_FOUND", "Selected customer not found", 404);
       }
@@ -163,6 +170,13 @@ export async function POST(req: NextRequest) {
           assignedToId: true,
         },
       });
+      if (
+        customer &&
+        actor.role === UserRole.STAFF &&
+        customer.assignedToId !== actor.id
+      ) {
+        return apiError("FORBIDDEN", "Customer is assigned to another staff member", 403);
+      }
       if (!customer) {
         customer = await db.customer.create({
           data: {
