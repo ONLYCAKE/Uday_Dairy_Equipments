@@ -89,6 +89,25 @@ export async function POST(req: NextRequest) {
     return apiError("FORBIDDEN", "Access denied to this customer", 403);
   }
 
+  if (d.enquiryId) {
+    const enq = await db.enquiry.findUnique({
+      where: { id: d.enquiryId },
+      select: { customerId: true },
+    });
+    if (!enq || enq.customerId !== d.customerId) {
+      return apiError("VALIDATION_ERROR", "Enquiry does not belong to this customer", 400);
+    }
+  }
+  if (d.quotationId) {
+    const qt = await db.quotation.findUnique({
+      where: { id: d.quotationId },
+      select: { customerId: true },
+    });
+    if (!qt || qt.customerId !== d.customerId) {
+      return apiError("VALIDATION_ERROR", "Quotation does not belong to this customer", 400);
+    }
+  }
+
   const record = await db.communicationRecord.create({
     data: {
       customerId: d.customerId,

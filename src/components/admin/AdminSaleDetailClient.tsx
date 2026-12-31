@@ -9,11 +9,19 @@ export function AdminSaleDetailClient({
   status,
   grandTotal,
   paidTotal,
+  payments = [],
 }: {
   saleId: string;
   status: string;
   grandTotal: string;
   paidTotal: string;
+  payments?: Array<{
+    id: string;
+    amount: string;
+    method: string;
+    reference: string | null;
+    notes: string | null;
+  }>;
 }) {
   const router = useRouter();
   const [amount, setAmount] = useState("");
@@ -67,6 +75,33 @@ export function AdminSaleDetailClient({
       if (res.ok) {
         setMsg("Sale cancelled.");
         router.refresh();
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleReverse(paymentId: string) {
+    const reason = window.prompt("Enter reason for reversing this payment (required):");
+    if (!reason || reason.trim().length < 2) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/v1/admin/sales/${saleId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "REVERSE_PAYMENT",
+          paymentId,
+          cancellationReason: reason.trim(),
+        }),
+      });
+      const j = await res.json();
+      if (res.ok) {
+        setMsg("Payment reversed.");
+        router.refresh();
+      } else {
+        setMsg(j?.error?.message || "Failed to reverse payment.");
       }
     } finally {
       setBusy(false);
@@ -136,6 +171,33 @@ export function AdminSaleDetailClient({
             Record Payment
           </button>
         </form>
+      )}
+
+      {payments.filter((p) => Number(p.amount) > 0).length > 0 && (
+        <div className="pt-2 border-t border-[#DCE4E2] space-y-1.5">
+          <p className="text-xs font-semibold text-[#52646C]">Eligible Payments for Reversal</p>
+          {payments
+            .filter(
+              (p) =>
+                Number(p.amount) > 0 &&
+                !payments.some((r) => (r.notes || "").startsWith(`REVERSAL of ${p.id}:`))
+            )
+            .map((p) => (
+              <div key={p.id} className="flex items-center justify-between text-xs">
+                <span>
+                  {p.method} • ₹{Number(p.amount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                </span>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleReverse(p.id)}
+                  className="px-2.5 py-1 rounded border border-[#A82D35] text-[#A82D35] font-semibold hover:bg-[#A82D35]/10"
+                >
+                  Reverse
+                </button>
+              </div>
+            ))}
+        </div>
       )}
     </div>
   );

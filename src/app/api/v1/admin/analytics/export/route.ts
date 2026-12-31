@@ -19,6 +19,10 @@ export async function GET(req: NextRequest) {
   const from = sp.get("from");
   const to = sp.get("to");
 
+  if (!["sales", "sources", "districts", "profitability"].includes(report)) {
+    return apiError("VALIDATION_ERROR", "Invalid report type", 400);
+  }
+
   if (report === "profitability" && actor.role !== UserRole.OWNER) {
     return apiError("FORBIDDEN", "Profitability export is OWNER-only", 403);
   }

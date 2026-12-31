@@ -66,9 +66,23 @@ export async function POST(req: NextRequest) {
   const d = parsed.data;
   const customer = await db.customer.findUnique({
     where: { id: d.customerId },
-    select: { id: true, name: true, normalizedPhone: true, district: true },
+    select: {
+      id: true,
+      name: true,
+      normalizedPhone: true,
+      district: true,
+      assignedToId: true,
+      enquiries: { select: { assignedToId: true } },
+    },
   });
   if (!customer) return apiError("NOT_FOUND", "Customer not found", 404);
+  if (
+    actor.role === UserRole.STAFF &&
+    customer.assignedToId !== actor.id &&
+    !customer.enquiries.some((e) => e.assignedToId === actor.id)
+  ) {
+    return apiError("FORBIDDEN", "Access denied to this customer", 403);
+  }
 
   const reference = generateEnquiryReference();
   const created = await db.$transaction(async (tx) => {

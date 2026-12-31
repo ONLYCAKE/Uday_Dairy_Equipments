@@ -59,7 +59,30 @@ export async function POST(req: NextRequest) {
   }
 
   const d = parsed.data;
+  const customer = await db.customer.findUnique({
+    where: { id: d.customerId },
+    include: { enquiries: { select: { assignedToId: true } } },
+  });
+  if (!customer) return apiError("NOT_FOUND", "Customer not found", 404);
+  if (
+    actor.role === UserRole.STAFF &&
+    customer.assignedToId !== actor.id &&
+    !customer.enquiries.some((e) => e.assignedToId === actor.id)
+  ) {
+    return apiError("FORBIDDEN", "Access denied to this customer", 403);
+  }
+
   if (d.quotationId) {
+    const qt = await db.quotation.findUnique({
+      where: { id: d.quotationId },
+      select: { id: true, customerId: true, status: true },
+    });
+    if (!qt || qt.customerId !== d.customerId) {
+      return apiError("VALIDATION_ERROR", "Quotation does not belong to this customer", 400);
+    }
+    if (!["APPROVED", "SENT", "ACCEPTED"].includes(qt.status)) {
+      return apiError("INVALID_STATE", "Only approved/sent/accepted quotations can be converted", 409);
+    }
     const existingSale = await db.sale.findUnique({
       where: { quotationId: d.quotationId },
       select: { id: true },
@@ -72,6 +95,15 @@ export async function POST(req: NextRequest) {
   let subtotal = new Prisma.Decimal(0);
   let discountTotal = new Prisma.Decimal(0);
   let taxTotal = new Prisma.Decimal(0);
+
+  for (const item of d.items) {
+    const qty = new Prisma.Decimal(item.quantity);
+    const price = new Prisma.Decimal(item.unitPrice);
+    const disc = new Prisma.Decimal(item.discountAmount);
+    if (disc.gt(qty.mul(price))) {
+      return apiError("VALIDATION_ERROR", "Line discount cannot exceed gross amount", 400);
+    }
+  }
 
   const computedItems = d.items.map((item) => {
     const qty = new Prisma.Decimal(item.quantity);

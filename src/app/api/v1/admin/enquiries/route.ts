@@ -228,6 +228,15 @@ export async function POST(req: NextRequest) {
         });
       }
 
+      if (d.type === "SERVICE") {
+        await tx.serviceRequest.create({
+          data: {
+            enquiryId: created.id,
+            issueText: d.requirement,
+          },
+        });
+      }
+
       await tx.leadActivity.create({
         data: {
           enquiryId: created.id,

@@ -106,6 +106,13 @@ export async function PATCH(
         : {}),
       notes: d.notes || null,
       marketingConsent: d.marketingConsent,
+      relationshipStatus: d.relationshipStatus,
+      relationshipStartYear: d.relationshipStartYear ?? null,
+      isStartYearApprox: d.isStartYearApprox,
+      productInterests: d.productInterests || null,
+      ...(d.referredByCustomerId && d.referredByCustomerId !== id
+        ? { referredByCustomerId: d.referredByCustomerId }
+        : {}),
     },
   });
 

@@ -265,7 +265,7 @@ export async function PATCH(req: NextRequest) {
     return apiError("FORBIDDEN", "Access denied", 403);
   }
 
-  if (existing.status !== FollowUpStatus.PENDING && d.action !== "RESCHEDULE") {
+  if (existing.status !== FollowUpStatus.PENDING) {
     return apiError("INVALID_STATE", "Only pending tasks can be modified.", 409);
   }
 

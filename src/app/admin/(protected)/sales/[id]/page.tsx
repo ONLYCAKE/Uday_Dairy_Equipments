@@ -55,6 +55,13 @@ export default async function AdminSaleDetailPage({
         status={sale.status}
         grandTotal={sale.grandTotal.toString()}
         paidTotal={sale.paidTotal.toString()}
+        payments={sale.payments.map((p) => ({
+          id: p.id,
+          amount: p.amount.toString(),
+          method: p.method,
+          reference: p.reference,
+          notes: p.notes,
+        }))}
       />
 
       <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">

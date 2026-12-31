@@ -153,7 +153,19 @@ export async function getAnalyticsReport(
       _sum: { grandTotal: true },
       _count: { id: true },
     }),
-    db.customer.count({ where: { createdAt: dateFilter } }),
+    db.customer.count({
+      where: {
+        createdAt: dateFilter,
+        ...(isOwner
+          ? {}
+          : {
+              OR: [
+                { assignedToId: actorId },
+                { enquiries: { some: { assignedToId: actorId } } },
+              ],
+            }),
+      },
+    }),
     db.followUpTask.count({ where: { ...scope, status: "PENDING" } }),
     db.enquiry.count({
       where: {

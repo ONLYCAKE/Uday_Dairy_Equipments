@@ -51,6 +51,19 @@ export const customerSchema = z
     assignedToId: z.string().trim().optional().or(z.literal("")),
     notes: z.string().trim().max(2000).optional().or(z.literal("")),
     marketingConsent: z.boolean().default(false),
+    relationshipStatus: z
+      .enum(["PROSPECT", "ACTIVE", "INACTIVE", "UNVERIFIED_HISTORICAL", "VERIFIED"])
+      .default("PROSPECT"),
+    relationshipStartYear: z.coerce
+      .number()
+      .int()
+      .min(1975, "Year cannot be before 1975")
+      .max(new Date().getFullYear(), "Year cannot be in the future")
+      .optional()
+      .nullable(),
+    isStartYearApprox: z.boolean().default(false),
+    productInterests: z.string().trim().max(500).optional().or(z.literal("")),
+    referredByCustomerId: z.string().trim().optional().or(z.literal("")),
   })
   .superRefine((data, ctx) => {
     if (data.preferredChannel === "email" && !data.email) {

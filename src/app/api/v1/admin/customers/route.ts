@@ -66,6 +66,11 @@ export async function POST(req: NextRequest) {
       assignedToId,
       notes: d.notes || null,
       marketingConsent: d.marketingConsent,
+      relationshipStatus: d.relationshipStatus,
+      relationshipStartYear: d.relationshipStartYear ?? null,
+      isStartYearApprox: d.isStartYearApprox,
+      productInterests: d.productInterests || null,
+      referredByCustomerId: d.referredByCustomerId || null,
     },
   });
 
