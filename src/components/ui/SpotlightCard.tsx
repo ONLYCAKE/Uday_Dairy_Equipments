@@ -2,44 +2,39 @@
 
 import { useRef, useState } from "react";
 
-interface SpotlightCardProps {
-  children: React.ReactNode;
-  className?: string;
-  spotlightColor?: string;
-}
-
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(22, 116, 91, 0.08)",
-}: SpotlightCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  spotlightColor = "rgba(22, 116, 92, 0.14)",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  spotlightColor?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
     setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   }
 
   return (
     <div
-      ref={cardRef}
+      ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
-      onMouseLeave={() => setOpacity(0)}
-      className={`relative overflow-hidden rounded-xl border border-[#DCE4E2] bg-white transition-colors hover:border-[#16745B]/60 ${className}`}
+      onMouseLeave={() => setPos(null)}
+      className={`relative overflow-hidden rounded-2xl border border-[#DBE2E5] bg-white transition-all duration-300 hover:border-[#16745C]/40 hover:shadow-md ${className}`}
+      style={
+        pos
+          ? {
+              backgroundImage: `radial-gradient(320px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 70%)`,
+            }
+          : undefined
+      }
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-300 motion-reduce:hidden"
-        style={{
-          opacity,
-          background: `radial-gradient(400px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 60%)`,
-        }}
-      />
-      <div className="relative z-10 h-full">{children}</div>
+      {children}
     </div>
   );
 }
