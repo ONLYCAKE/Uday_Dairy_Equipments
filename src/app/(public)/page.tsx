@@ -12,7 +12,7 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { CountUp } from "@/components/ui/CountUp";
 import { ReviewCarousel } from "@/components/ui/ReviewCarousel";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { ScrollStack } from "@/components/ui/ScrollStack";
+import { CustomerReviewsCarousel } from "@/components/public/CustomerReviewsCarousel";
 
 export const dynamic = "force-dynamic";
 
@@ -281,19 +281,7 @@ export default async function HomePage() {
       )}
 
       {/* Customer Ratings & Reviews */}
-      {reviews.length > 0 && (
-        <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
-          <div className="mb-6">
-            <h2 className="text-[28px] lg:text-[34px] font-bold text-[#153548]">
-              Customer Ratings &amp; Reviews
-            </h2>
-            <p className="text-sm text-[#52646C] mt-1">
-              Source-attributed buyer feedback from IndiaMART.
-            </p>
-          </div>
-          <ScrollStack reviews={reviews} locale="en" />
-        </section>
-      )}
+      <CustomerReviewsCarousel reviews={reviews} locale="en" />
 
       {/* Wholesale & Service Split */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
