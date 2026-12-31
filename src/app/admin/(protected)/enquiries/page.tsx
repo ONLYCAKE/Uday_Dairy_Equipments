@@ -1,22 +1,63 @@
 import { db } from "@/server/db";
 import { getVerifiedActor } from "@/server/auth/guards";
 import { UserRole } from "@prisma/client";
+import { CreateOfflineEnquiryButton } from "@/components/admin/CreateOfflineEnquiryButton";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminEnquiriesPage() {
+export default async function AdminEnquiriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const actor = await getVerifiedActor();
   if (!actor) return null;
 
-  const where = actor.role === UserRole.STAFF ? { assignedToId: actor.id } : {};
-  const enquiries = await db.enquiry.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    include: {
-      product: { select: { nameEn: true } },
-    },
-  });
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+  const limit = 20;
+
+  const isOwner = actor.role === UserRole.OWNER;
+  const where = !isOwner ? { assignedToId: actor.id } : {};
+  const [enquiries, totalCount, staffUsers, products, customers] = await Promise.all([
+    db.enquiry.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+      include: {
+        product: { select: { nameEn: true } },
+        serviceRequest: { select: { issueText: true } },
+      },
+    }),
+    db.enquiry.count({ where }),
+    isOwner
+      ? db.user.findMany({
+          where: { active: true },
+          orderBy: { name: "asc" },
+          select: { id: true, name: true, role: true },
+        })
+      : Promise.resolve([]),
+    db.product.findMany({
+      where: { publishedAt: { not: null } },
+      orderBy: { nameEn: "asc" },
+      select: { id: true, nameEn: true, sku: true },
+    }),
+    db.customer.findMany({
+      where: isOwner
+        ? undefined
+        : {
+            OR: [
+              { assignedToId: actor.id },
+              { enquiries: { some: { assignedToId: actor.id } } },
+            ],
+          },
+      orderBy: { updatedAt: "desc" },
+      take: 100,
+      select: { id: true, name: true, normalizedPhone: true, district: true },
+    }),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -27,16 +68,24 @@ export default async function AdminEnquiriesPage() {
             Showing latest {enquiries.length} enquiries
           </p>
         </div>
-        {actor.role === UserRole.OWNER && (
-          // eslint-disable-next-line @next/next/no-html-link-for-pages
-          <a
-            href="/api/v1/admin/enquiries/export"
-            download
-            className="h-11 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
-          >
-            Export CSV
-          </a>
-        )}
+        <div className="flex flex-wrap gap-2">
+          <CreateOfflineEnquiryButton
+            isOwner={isOwner}
+            staffUsers={staffUsers}
+            products={products}
+            customers={customers}
+          />
+          {actor.role === UserRole.OWNER && (
+            // eslint-disable-next-line @next/next/no-html-link-for-pages
+            <a
+              href="/api/v1/admin/enquiries/export"
+              download
+              className="h-11 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
+            >
+              Export CSV
+            </a>
+          )}
+        </div>
       </div>
 
       {enquiries.length === 0 ? (
@@ -54,6 +103,7 @@ export default async function AdminEnquiriesPage() {
                 <th className="px-4 py-3 font-semibold">Phone</th>
                 <th className="px-4 py-3 font-semibold">Status</th>
                 <th className="px-4 py-3 font-semibold">Product</th>
+                <th className="px-4 py-3 font-semibold">Message / Requirement</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#DCE4E2]">
@@ -73,12 +123,20 @@ export default async function AdminEnquiriesPage() {
                   <td className="px-4 py-3 text-[#52646C]">
                     {e.product?.nameEn || "-"}
                   </td>
+                  <td className="px-4 py-3 text-[#172B36] max-w-xs truncate" title={e.serviceRequest?.issueText || e.requirement || ""}>
+                    {e.serviceRequest?.issueText || e.requirement || "-"}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+      <AdminPagination
+        page={page}
+        totalPages={Math.max(1, Math.ceil(totalCount / limit))}
+        basePath="/admin/enquiries"
+      />
     </div>
   );
 }

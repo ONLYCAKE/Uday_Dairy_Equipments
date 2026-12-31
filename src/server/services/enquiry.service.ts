@@ -105,15 +105,31 @@ export async function createPublicEnquiry(input: PublicEnquiryInput) {
       orderBy: { createdAt: "asc" },
     });
 
+    const locationLabel =
+      [input.district, input.stateName, input.country].filter(Boolean).join(", ") || null;
+
     if (!customer) {
       customer = await tx.customer.create({
         data: {
           name: input.name,
           normalizedPhone,
-          district: input.district || null,
+          email: input.email || null,
+          preferredChannel: input.preferredChannel || null,
+          city: input.district || null,
+          district: locationLabel,
           buyerType: input.customerType || null,
           businessName: input.businessName || null,
           marketingConsent: Boolean(input.marketingConsent),
+        },
+      });
+    } else if (input.email || input.preferredChannel || locationLabel) {
+      customer = await tx.customer.update({
+        where: { id: customer.id },
+        data: {
+          ...(input.email && !customer.email ? { email: input.email } : {}),
+          ...(input.preferredChannel ? { preferredChannel: input.preferredChannel } : {}),
+          ...(input.district && !customer.city ? { city: input.district } : {}),
+          ...(locationLabel && !customer.district ? { district: locationLabel } : {}),
         },
       });
     }
@@ -126,7 +142,7 @@ export async function createPublicEnquiry(input: PublicEnquiryInput) {
         productId: verifiedProductId,
         customerName: input.name,
         customerPhone: normalizedPhone,
-        customerDistrict: input.district || null,
+        customerDistrict: locationLabel,
         customerType: input.customerType || null,
         businessName: input.businessName || null,
         requirement: input.requirement || null,

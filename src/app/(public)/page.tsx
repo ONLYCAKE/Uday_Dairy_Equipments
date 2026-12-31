@@ -77,7 +77,7 @@ export default async function HomePage() {
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact#enquiry-form"
+                href="/request-quote"
                 className="inline-flex items-center justify-center h-12 px-6 rounded-lg border border-[#153548] text-[#153548] hover:bg-[#F6F7F4] font-semibold text-[15px] transition-colors"
               >
                 Request a Quote

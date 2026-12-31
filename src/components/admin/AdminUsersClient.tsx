@@ -75,7 +75,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
         <button
           type="button"
           onClick={() => setShowCreate((v) => !v)}
-          className="h-11 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
+          className="h-9 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           Add Staff / User
@@ -101,7 +101,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Full Name *"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <input
               type="email"
@@ -109,7 +109,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Email *"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <input
               type="password"
@@ -118,12 +118,12 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Password (min 10 chars) *"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as "STAFF" | "OWNER")}
-              className="h-11 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
             >
               <option value="STAFF">STAFF</option>
               <option value="OWNER">OWNER</option>
@@ -133,7 +133,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
             <button
               type="submit"
               disabled={saving}
-              className="h-10 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
+              className="h-9 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               Create User
@@ -141,7 +141,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="h-10 px-4 rounded-lg border border-[#DCE4E2] text-sm"
+              className="h-9 px-4 rounded-lg border border-[#DCE4E2] text-sm"
             >
               Cancel
             </button>

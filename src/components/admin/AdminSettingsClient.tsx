@@ -74,7 +74,7 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Sett
                       next[idx] = { ...s, value: e.target.value };
                       setRows(next);
                     }}
-                    className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
+                    className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
                   />
                 </td>
                 <td className="px-4 py-3">

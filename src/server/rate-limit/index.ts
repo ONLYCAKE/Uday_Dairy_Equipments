@@ -8,7 +8,8 @@ export interface RateLimitResult {
 }
 
 /**
- * Persistent PostgreSQL-backed rate limiter using atomic upsert.
+ * Persistent PostgreSQL-backed rate limiter using atomic upsert/increment.
+ * Fails closed on database errors to protect authentication endpoints.
  */
 export async function checkRateLimit(
   identifier: string,
@@ -20,55 +21,28 @@ export async function checkRateLimit(
   const expiresAt = new Date(now.getTime() + windowSeconds * 1000);
 
   try {
-    // Opportunistically prune expired buckets
-    await db.rateLimitBucket.deleteMany({ where: { expiresAt: { lte: now } } }).catch(() => {});
+    await db.rateLimitBucket
+      .deleteMany({ where: { keyHash, expiresAt: { lte: now } } })
+      .catch(() => {});
 
-    const existing = await db.rateLimitBucket.findUnique({
+    const bucket = await db.rateLimitBucket.upsert({
       where: { keyHash },
+      update: { count: { increment: 1 } },
+      create: {
+        keyHash,
+        windowStart: now,
+        count: 1,
+        expiresAt,
+      },
     });
 
-    if (!existing || existing.expiresAt <= now) {
-      const bucket = await db.rateLimitBucket.upsert({
-        where: { keyHash },
-        update: {
-          windowStart: now,
-          count: 1,
-          expiresAt,
-        },
-        create: {
-          keyHash,
-          windowStart: now,
-          count: 1,
-          expiresAt,
-        },
-      });
-      return {
-        allowed: true,
-        remaining: Math.max(0, limit - bucket.count),
-        resetAt: bucket.expiresAt,
-      };
-    }
-
-    if (existing.count >= limit) {
-      return {
-        allowed: false,
-        remaining: 0,
-        resetAt: existing.expiresAt,
-      };
-    }
-
-    const updated = await db.rateLimitBucket.update({
-      where: { keyHash },
-      data: { count: { increment: 1 } },
-    });
-
+    const allowed = bucket.count <= limit;
     return {
-      allowed: true,
-      remaining: Math.max(0, limit - updated.count),
-      resetAt: updated.expiresAt,
+      allowed,
+      remaining: Math.max(0, limit - bucket.count),
+      resetAt: bucket.expiresAt,
     };
   } catch {
-    // Fail open only if DB rate-limit table is unreachable, so legitimate users aren't blocked
-    return { allowed: true, remaining: 1, resetAt: expiresAt };
+    return { allowed: false, remaining: 0, resetAt: expiresAt };
   }
 }
