@@ -13,8 +13,23 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "chrome",
+      name: "setup",
+      testMatch: /auth\.setup\.ts/,
+    },
+    {
+      name: "public-and-auth-audit",
+      testMatch: /audit\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], channel: "chrome" },
+    },
+    {
+      name: "chrome",
+      testIgnore: [/auth\.setup\.ts/, /audit\.spec\.ts/],
+      dependencies: ["setup"],
+      use: {
+        ...devices["Desktop Chrome"],
+        channel: "chrome",
+        storageState: "playwright/.auth/owner.json",
+      },
     },
   ],
 });

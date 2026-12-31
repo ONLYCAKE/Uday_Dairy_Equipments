@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { PaginatedProductSelect } from "./PaginatedProductSelect";
 import { AlertCircle, CheckCircle2, Phone, Loader2 } from "lucide-react";
 
 interface ProductOption {
@@ -294,7 +295,7 @@ export function EnquiryForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.name && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.name[0]}</p>
@@ -312,7 +313,7 @@ export function EnquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 9XXXXXXXXX"
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.phone && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.phone[0]}</p>
@@ -335,7 +336,7 @@ export function EnquiryForm({
               setStateName(firstState);
               setDistrict(GEO_DATA[nextCountry][firstState][0]);
             }}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {Object.keys(GEO_DATA).map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -355,7 +356,7 @@ export function EnquiryForm({
               setStateName(nextState);
               setDistrict(GEO_DATA[country][nextState][0]);
             }}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {Object.keys(GEO_DATA[country] || {}).map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -371,7 +372,7 @@ export function EnquiryForm({
             id="enq-district"
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {(GEO_DATA[country]?.[stateName] || ["Other"]).map((city) => (
               <option key={city} value={city}>{city}</option>
@@ -415,26 +416,17 @@ export function EnquiryForm({
                 >
                   {isGu ? "પ્રોડક્ટ" : "Product"}
                 </label>
-                <select
+                <PaginatedProductSelect
                   id={`enq-rfq-prod-${idx}`}
                   value={row.productId}
-                  onChange={(e) => {
-                    const val = e.target.value;
+                  products={availableProducts}
+                  placeholder={isGu ? "-- પ્રોડક્ટ પસંદ કરો --" : "-- Select product --"}
+                  onChange={(val) => {
                     setRfqRows((prev) =>
                       prev.map((r, i) => (i === idx ? { ...r, productId: val } : r))
                     );
                   }}
-                  className="w-full h-10 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
-                >
-                  <option value="">
-                    {isGu ? "-- પ્રોડક્ટ પસંદ કરો --" : "-- Select product --"}
-                  </option>
-                  {availableProducts.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nameEn} {p.sku ? `(${p.sku})` : ""}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <div className="sm:col-span-2">
@@ -511,7 +503,7 @@ export function EnquiryForm({
             onChange={(e) =>
               setPreferredChannel(e.target.value as "phone" | "whatsapp" | "email")
             }
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             <option value="phone">{isGu ? "ફોન કૉલ" : "Phone Call"}</option>
             <option value="whatsapp">{isGu ? "વોટ્સએપ" : "WhatsApp"}</option>
@@ -537,7 +529,7 @@ export function EnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.email && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.email[0]}</p>
@@ -553,7 +545,7 @@ export function EnquiryForm({
             id="enq-ctype"
             value={customerType}
             onChange={(e) => setCustomerType(e.target.value)}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             <option value="">Select (optional)</option>
             <option value="Dairy Farmer">Dairy Farmer</option>
@@ -574,7 +566,7 @@ export function EnquiryForm({
             type="text"
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
-            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
         </div>
       )}
@@ -591,7 +583,7 @@ export function EnquiryForm({
               value={machineType}
               onChange={(e) => setMachineType(e.target.value)}
               placeholder="e.g. Cream Separator, Milk Analyser"
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
             />
           </div>
           <div>
@@ -603,7 +595,7 @@ export function EnquiryForm({
               type="text"
               value={brandModel}
               onChange={(e) => setBrandModel(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
             />
           </div>
         </div>

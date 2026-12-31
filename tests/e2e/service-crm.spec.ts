@@ -22,7 +22,9 @@ test.describe("After-Sales Service & Equipment Workflow", () => {
       path: "C:/Users/divy2/.gemini/antigravity/brain/e363dcbb-a072-4203-a2af-d3a62371a79e/scratch/service-requests.png",
     });
 
-    const unauth = await request.get("/api/v1/admin/service-requests");
+    const unauthCtx = await page.context().browser()!.newContext({ storageState: { cookies: [], origins: [] } });
+    const unauth = await unauthCtx.request.get("/api/v1/admin/service-requests");
     expect(unauth.status()).toBe(401);
+    await unauthCtx.close();
   });
 });

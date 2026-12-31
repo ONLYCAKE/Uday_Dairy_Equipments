@@ -6,17 +6,8 @@ test.describe("Follow-up Management Workflow", () => {
     request,
   }) => {
     test.setTimeout(60000);
-    const email = process.env.TEST_ADMIN_EMAIL;
-    const password = process.env.TEST_ADMIN_PASSWORD;
-    test.skip(!email || !password, "TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD must be set");
 
     const taskTitle = `E2E Follow-up ${String(Date.now()).slice(-5)}`;
-
-    await page.goto("/admin/login");
-    await page.getByLabel("Email").fill(email!);
-    await page.getByLabel("Password").fill(password!);
-    await page.getByRole("button", { name: /sign in/i }).click();
-    await page.waitForURL("**/admin");
 
     // 1. Follow-up Dashboard
     await page.goto("/admin/follow-ups");
@@ -47,7 +38,9 @@ test.describe("Follow-up Management Workflow", () => {
     await expect(page.getByText(taskTitle)).toBeVisible({ timeout: 10000 });
 
     // 5. Unauthenticated API access rejected
-    const unauth = await request.get("/api/v1/admin/follow-ups");
+    const unauthCtx = await page.context().browser()!.newContext({ storageState: { cookies: [], origins: [] } });
+    const unauth = await unauthCtx.request.get("/api/v1/admin/follow-ups");
     expect(unauth.status()).toBe(401);
+    await unauthCtx.close();
   });
 });

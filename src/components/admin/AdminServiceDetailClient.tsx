@@ -118,7 +118,7 @@ export function AdminServiceDetailClient({
         <div className="flex flex-wrap items-start justify-between gap-4 mt-2">
           <div>
             <h1 className="text-2xl font-bold text-[#153548]">
-              {service.reference} — {service.status}
+              {service.reference} â€” {service.status}
             </h1>
             <p className="text-sm text-[#52646C]">
               Customer:{" "}
@@ -128,7 +128,7 @@ export function AdminServiceDetailClient({
               >
                 {service.customerName}
               </Link>{" "}
-              ({service.customerPhone}) • {service.machineType || "Equipment"}
+              ({service.customerPhone}) â€¢ {service.machineType || "Equipment"}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -189,7 +189,7 @@ export function AdminServiceDetailClient({
               id="srv-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
             >
               {SERVICE_STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -207,7 +207,7 @@ export function AdminServiceDetailClient({
               id="srv-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
             >
               <option value="LOW">Low</option>
               <option value="MEDIUM">Medium</option>
@@ -225,7 +225,7 @@ export function AdminServiceDetailClient({
               type="date"
               value={scheduledDate}
               onChange={(e) => setScheduledDate(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
         </div>
@@ -239,7 +239,7 @@ export function AdminServiceDetailClient({
               id="srv-equip"
               value={equipmentId}
               onChange={(e) => setEquipmentId(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
             >
               <option value="">-- None --</option>
               {equipmentList.map((eq) => (
@@ -259,7 +259,7 @@ export function AdminServiceDetailClient({
                 id="srv-staff"
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="">Unassigned</option>
                 {staffUsers.map((u) => (
@@ -309,7 +309,7 @@ export function AdminServiceDetailClient({
             value={sparePartsNotes}
             onChange={(e) => setSparePartsNotes(e.target.value)}
             placeholder="e.g. Bowl gasket x2, Bearing 6204"
-            className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+            className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -324,7 +324,7 @@ export function AdminServiceDetailClient({
               min={0}
               value={estimatedCost}
               onChange={(e) => setEstimatedCost(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
           <div>
@@ -337,7 +337,7 @@ export function AdminServiceDetailClient({
               min={0}
               value={finalCharge}
               onChange={(e) => setFinalCharge(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
         </div>
@@ -358,7 +358,7 @@ export function AdminServiceDetailClient({
         <button
           type="submit"
           disabled={saving}
-          className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+          className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
         >
           {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           Save Service Update

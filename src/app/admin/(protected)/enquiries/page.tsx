@@ -2,25 +2,36 @@ import { db } from "@/server/db";
 import { getVerifiedActor } from "@/server/auth/guards";
 import { UserRole } from "@prisma/client";
 import { CreateOfflineEnquiryButton } from "@/components/admin/CreateOfflineEnquiryButton";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminEnquiriesPage() {
+export default async function AdminEnquiriesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const actor = await getVerifiedActor();
   if (!actor) return null;
 
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+  const limit = 20;
+
   const isOwner = actor.role === UserRole.OWNER;
   const where = !isOwner ? { assignedToId: actor.id } : {};
-  const [enquiries, staffUsers, products, customers] = await Promise.all([
+  const [enquiries, totalCount, staffUsers, products, customers] = await Promise.all([
     db.enquiry.findMany({
       where,
       orderBy: { createdAt: "desc" },
-      take: 50,
+      take: limit,
+      skip: (page - 1) * limit,
       include: {
         product: { select: { nameEn: true } },
         serviceRequest: { select: { issueText: true } },
       },
     }),
+    db.enquiry.count({ where }),
     isOwner
       ? db.user.findMany({
           where: { active: true },
@@ -121,6 +132,11 @@ export default async function AdminEnquiriesPage() {
           </table>
         </div>
       )}
+      <AdminPagination
+        page={page}
+        totalPages={Math.max(1, Math.ceil(totalCount / limit))}
+        basePath="/admin/enquiries"
+      />
     </div>
   );
 }

@@ -189,7 +189,7 @@ export function OfflineEnquiryModal({
                 value={existingCustomerId}
                 disabled={Boolean(preselectedCustomerId)}
                 onChange={(e) => setExistingCustomerId(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white disabled:bg-[#F6F7F4]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white disabled:bg-[#F6F7F4]"
               >
                 <option value="">-- Choose customer --</option>
                 {customers.map((c) => (
@@ -210,7 +210,7 @@ export function OfflineEnquiryModal({
                   type="text"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
               <div>
@@ -222,7 +222,7 @@ export function OfflineEnquiryModal({
                   type="tel"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
               <div>
@@ -234,7 +234,7 @@ export function OfflineEnquiryModal({
                   type="email"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
               <div>
@@ -246,7 +246,7 @@ export function OfflineEnquiryModal({
                   type="text"
                   value={customerDistrict}
                   onChange={(e) => setCustomerDistrict(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
             </div>
@@ -261,7 +261,7 @@ export function OfflineEnquiryModal({
                 id="off-source"
                 value={source}
                 onChange={(e) => setSource(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="indiamart">IndiaMART</option>
                 <option value="phone">Phone Call</option>
@@ -280,7 +280,7 @@ export function OfflineEnquiryModal({
                 id="off-type"
                 value={type}
                 onChange={(e) => setType(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="RETAIL">Retail</option>
                 <option value="WHOLESALE">Wholesale</option>
@@ -296,7 +296,7 @@ export function OfflineEnquiryModal({
                 id="off-priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="LOW">Low</option>
                 <option value="MEDIUM">Medium</option>
@@ -392,7 +392,7 @@ export function OfflineEnquiryModal({
                   id="off-staff"
                   value={assignedToId}
                   onChange={(e) => setAssignedToId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
                 >
                   <option value="">Assign to me</option>
                   {staffUsers.map((u) => (
@@ -412,7 +412,7 @@ export function OfflineEnquiryModal({
                 type="date"
                 value={nextFollowUpAt}
                 onChange={(e) => setNextFollowUpAt(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
           </div>
@@ -440,7 +440,7 @@ export function OfflineEnquiryModal({
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
 
@@ -448,14 +448,14 @@ export function OfflineEnquiryModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold"
+              className="h-9 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+              className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
             >
               {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               Create Enquiry

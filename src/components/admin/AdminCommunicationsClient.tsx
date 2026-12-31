@@ -187,7 +187,7 @@ export function AdminCommunicationsClient({
         {isOwner && (
           <Link
             href="/admin/communications/templates"
-            className="h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <FileText className="w-4 h-4" /> Manage Templates
           </Link>
@@ -204,7 +204,7 @@ export function AdminCommunicationsClient({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, phone, city..."
-              className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#788C91] text-sm"
+              className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
 
@@ -226,7 +226,7 @@ export function AdminCommunicationsClient({
                     selectedCustomer?.id === c.id ? "text-white/80" : "text-[#52646C]"
                   }`}
                 >
-                  {c.normalizedPhone} {c.district ? `• ${c.district}` : ""}
+                  {c.normalizedPhone} {c.district ? `â€¢ ${c.district}` : ""}
                 </p>
               </button>
             ))}
@@ -251,7 +251,7 @@ export function AdminCommunicationsClient({
                   </Link>
                   <p className="text-xs text-[#52646C]">
                     {selectedCustomer.normalizedPhone}
-                    {selectedCustomer.email ? ` • ${selectedCustomer.email}` : ""} • Prefers{" "}
+                    {selectedCustomer.email ? ` â€¢ ${selectedCustomer.email}` : ""} â€¢ Prefers{" "}
                     <span className="uppercase font-semibold">
                       {selectedCustomer.preferredChannel} ({selectedCustomer.preferredLanguage})
                     </span>
@@ -428,7 +428,7 @@ export function AdminCommunicationsClient({
                       <li key={r.id} className="py-2.5 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="font-semibold text-[#153548]">
-                            {r.channel} • {r.direction} • {r.status}
+                            {r.channel} â€¢ {r.direction} â€¢ {r.status}
                           </span>
                           <span className="text-[#52646C]">
                             {r.createdAt.slice(0, 10)} {r.actor?.name ? `by ${r.actor.name}` : ""}

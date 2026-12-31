@@ -6,15 +6,7 @@ test.describe("Quotation Management & PDF Workflow", () => {
     request,
   }) => {
     test.setTimeout(90000);
-    const email = process.env.TEST_ADMIN_EMAIL;
-    const password = process.env.TEST_ADMIN_PASSWORD;
-    test.skip(!email || !password, "TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD must be set");
-
-    await page.goto("/admin/login");
-    await page.getByLabel("Email").fill(email!);
-    await page.getByLabel("Password").fill(password!);
-    await page.getByRole("button", { name: /sign in/i }).click();
-    await page.waitForURL("**/admin");
+    // Authenticated via storageState setup project
 
     // 1. Create Draft Quotation
     await page.goto("/admin/quotations/new");
@@ -74,7 +66,9 @@ test.describe("Quotation Management & PDF Workflow", () => {
     });
 
     // 6. Unauthenticated PDF request is rejected
-    const unauthPdf = await request.get(`/api/v1/admin/quotations/${quotationId}/pdf`);
+    const unauthCtx = await page.context().browser()!.newContext({ storageState: { cookies: [], origins: [] } });
+    const unauthPdf = await unauthCtx.request.get(`/api/v1/admin/quotations/${quotationId}/pdf`);
     expect(unauthPdf.status()).toBe(401);
+    await unauthCtx.close();
   });
 });

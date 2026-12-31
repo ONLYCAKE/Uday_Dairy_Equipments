@@ -33,23 +33,33 @@ export function AdminCustomerDuplicatesClient({
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{
+    sourceId?: string;
+    targetId?: string;
+    reason?: string;
+  }>({});
   const [success, setSuccess] = useState<string | null>(null);
 
   async function handleMerge(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setSuccess(null);
+    const nextErrors: { sourceId?: string; targetId?: string; reason?: string } = {};
 
-    if (!sourceId || !targetId) {
-      setError("Please select both source and target customers.");
-      return;
+    if (!sourceId) {
+      nextErrors.sourceId = "Please select a source customer.";
     }
-    if (sourceId === targetId) {
-      setError("Source and target customers must be different.");
-      return;
+    if (!targetId) {
+      nextErrors.targetId = "Please select a target customer.";
+    } else if (sourceId && sourceId === targetId) {
+      nextErrors.targetId = "Source and target customers must be different.";
     }
     if (reason.trim().length < 3) {
-      setError("Please provide a merge reason (at least 3 characters).");
+      nextErrors.reason = "Please provide a merge reason (at least 3 characters).";
+    }
+
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
@@ -126,7 +136,10 @@ export function AdminCustomerDuplicatesClient({
                 </label>
                 <select
                   value={sourceId}
-                  onChange={(e) => setSourceId(e.target.value)}
+                  onChange={(e) => {
+                    setSourceId(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, sourceId: undefined }));
+                  }}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 >
                   <option value="">Select source...</option>
@@ -138,6 +151,9 @@ export function AdminCustomerDuplicatesClient({
                     ))
                   )}
                 </select>
+                {fieldErrors.sourceId && (
+                  <p className="text-xs text-red-600 mt-1">{fieldErrors.sourceId}</p>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">
@@ -145,7 +161,10 @@ export function AdminCustomerDuplicatesClient({
                 </label>
                 <select
                   value={targetId}
-                  onChange={(e) => setTargetId(e.target.value)}
+                  onChange={(e) => {
+                    setTargetId(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, targetId: undefined }));
+                  }}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 >
                   <option value="">Select target...</option>
@@ -157,6 +176,9 @@ export function AdminCustomerDuplicatesClient({
                     ))
                   )}
                 </select>
+                {fieldErrors.targetId && (
+                  <p className="text-xs text-red-600 mt-1">{fieldErrors.targetId}</p>
+                )}
               </div>
               <div>
                 <label className="block text-xs font-medium text-slate-600 mb-1">
@@ -165,10 +187,16 @@ export function AdminCustomerDuplicatesClient({
                 <input
                   type="text"
                   value={reason}
-                  onChange={(e) => setReason(e.target.value)}
+                  onChange={(e) => {
+                    setReason(e.target.value);
+                    setFieldErrors((prev) => ({ ...prev, reason: undefined }));
+                  }}
                   placeholder="e.g. Same dairy farm, duplicate entry"
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
+                {fieldErrors.reason && (
+                  <p className="text-xs text-red-600 mt-1">{fieldErrors.reason}</p>
+                )}
               </div>
             </div>
             <div>

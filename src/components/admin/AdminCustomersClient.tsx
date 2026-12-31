@@ -86,7 +86,7 @@ export function AdminCustomersClient({
             setEditingCustomer(null);
             setModalOpen(true);
           }}
-          className="h-10 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
+          className="h-9 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
         >
           <Plus className="w-4 h-4" />
           Add Customer
@@ -105,7 +105,7 @@ export function AdminCustomersClient({
               setQ(e.target.value);
             }}
             placeholder="Search name, business, phone, email, city..."
-            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#788C91]"
+            className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -116,7 +116,7 @@ export function AdminCustomersClient({
             setPage(1);
             setBuyerType(e.target.value);
           }}
-          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
         >
           <option value="">All Types</option>
           <option value="Dairy Farmer">Dairy Farmer</option>
@@ -133,7 +133,7 @@ export function AdminCustomersClient({
             setPage(1);
             setLeadSource(e.target.value);
           }}
-          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
         >
           <option value="">All Sources</option>
           <option value="website">Website</option>
@@ -152,7 +152,7 @@ export function AdminCustomersClient({
               setPage(1);
               setAssignedToId(e.target.value);
             }}
-            className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             <option value="">All Staff</option>
             {staffUsers.map((u) => (
@@ -170,7 +170,7 @@ export function AdminCustomersClient({
               setDistrict(e.target.value);
             }}
             placeholder="Filter district..."
-            className="h-10 px-3 rounded-lg border border-[#788C91]"
+            className="h-9 px-3 rounded-lg border border-[#788C91]"
           />
         )}
       </div>
@@ -191,7 +191,72 @@ export function AdminCustomersClient({
           No matching customer records found.
         </div>
       ) : (
-        <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+        <>
+          {/* Mobile Card Layout */}
+          <div className="md:hidden space-y-3">
+            {customers.map((c) => (
+              <div
+                key={c.id}
+                className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <Link
+                      href={`/admin/customers/${c.id}`}
+                      className="font-semibold text-[#153548] hover:text-[#16745B] hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                    {c.businessName && (
+                      <p className="text-xs text-[#52646C]">{c.businessName}</p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingCustomer({
+                        ...c,
+                        phone: c.normalizedPhone,
+                      });
+                      setModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DCE4E2] text-xs font-medium text-[#153548] hover:bg-[#F6F7F4] shrink-0"
+                  >
+                    <Edit2 className="w-3.5 h-3.5" />
+                    Edit
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs text-[#52646C]">
+                  <div>
+                    <span className="font-medium text-[#153548]">Phone: </span>
+                    <span className="font-mono">{c.normalizedPhone}</span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-[#153548]">District: </span>
+                    {c.district || "-"}
+                  </div>
+                  <div>
+                    <span className="font-medium text-[#153548]">Source: </span>
+                    <span className="capitalize">{c.leadSource?.replace("_", " ") || "-"}</span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-[#153548]">Enquiries: </span>
+                    <span className="font-semibold text-[#153548]">{c._count.enquiries}</span>
+                  </div>
+                </div>
+                {c.email && (
+                  <p className="text-xs text-[#52646C] truncate">{c.email}</p>
+                )}
+                <p className="text-xs text-[#52646C]">
+                  <span className="font-medium text-[#153548]">Assigned: </span>
+                  {c.assignedTo?.name || "Unassigned"}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table Layout */}
+          <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
               <tr>
@@ -252,7 +317,8 @@ export function AdminCustomersClient({
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
 
       {/* Pagination */}

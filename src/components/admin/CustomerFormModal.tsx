@@ -178,7 +178,7 @@ export function CustomerFormModal({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -193,7 +193,7 @@ export function CustomerFormModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 9876543210"
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -206,7 +206,7 @@ export function CustomerFormModal({
                 type="tel"
                 value={secondaryPhone}
                 onChange={(e) => setSecondaryPhone(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -220,7 +220,7 @@ export function CustomerFormModal({
                 required={preferredChannel === "email"}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -233,7 +233,7 @@ export function CustomerFormModal({
                 type="text"
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -245,7 +245,7 @@ export function CustomerFormModal({
                 id="cust-type"
                 value={buyerType}
                 onChange={(e) => setBuyerType(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="">Select type</option>
                 <option value="Dairy Farmer">Dairy Farmer</option>
@@ -265,7 +265,7 @@ export function CustomerFormModal({
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -278,7 +278,7 @@ export function CustomerFormModal({
                 type="text"
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -291,7 +291,7 @@ export function CustomerFormModal({
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -304,7 +304,7 @@ export function CustomerFormModal({
                 type="text"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
 
@@ -316,7 +316,7 @@ export function CustomerFormModal({
                 id="cust-source"
                 value={leadSource}
                 onChange={(e) => setLeadSource(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="walk_in">Walk-in</option>
                 <option value="phone">Phone Call</option>
@@ -336,7 +336,7 @@ export function CustomerFormModal({
                 id="cust-lang"
                 value={preferredLanguage}
                 onChange={(e) => setPreferredLanguage(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="en">English</option>
                 <option value="gu">Gujarati</option>
@@ -351,7 +351,7 @@ export function CustomerFormModal({
                 id="cust-channel"
                 value={preferredChannel}
                 onChange={(e) => setPreferredChannel(e.target.value)}
-                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="phone">Phone Call</option>
                 <option value="whatsapp">WhatsApp</option>
@@ -368,7 +368,7 @@ export function CustomerFormModal({
                   id="cust-staff"
                   value={assignedToId}
                   onChange={(e) => setAssignedToId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
                 >
                   <option value="">Unassigned</option>
                   {staffUsers.map((u) => (
@@ -402,7 +402,7 @@ export function CustomerFormModal({
                   id="cust-rel-status"
                   value={relationshipStatus}
                   onChange={(e) => setRelationshipStatus(e.target.value)}
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
                 >
                   <option value="PROSPECT">Prospect</option>
                   <option value="ACTIVE">Active</option>
@@ -423,7 +423,7 @@ export function CustomerFormModal({
                   value={relationshipStartYear}
                   onChange={(e) => setRelationshipStartYear(e.target.value)}
                   placeholder="e.g. 2012"
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
               <div className="flex items-end pb-2 gap-2">
@@ -448,7 +448,7 @@ export function CustomerFormModal({
                   value={productInterests}
                   onChange={(e) => setProductInterests(e.target.value)}
                   placeholder="e.g. Cream Separator, Milk Analyser"
-                  className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
+                  className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
                 />
               </div>
             </div>
@@ -471,14 +471,14 @@ export function CustomerFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold"
+              className="h-9 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+              className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
             >
               {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {isEdit ? "Save Changes" : "Create Customer"}

@@ -227,7 +227,7 @@ export function AdminFollowUpsClient({
               setEditingTask(null);
               setModalOpen(true);
             }}
-            className="h-10 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2"
+            className="h-9 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             Add Follow-up
@@ -262,14 +262,14 @@ export function AdminFollowUpsClient({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search customer, phone, title..."
-            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#788C91]"
+            className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#788C91]"
           />
         </div>
         <select
           aria-label="Filter by priority"
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
-          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
         >
           <option value="">All Priorities</option>
           <option value="LOW">Low</option>
@@ -282,7 +282,7 @@ export function AdminFollowUpsClient({
             aria-label="Filter by staff"
             value={assignedToId}
             onChange={(e) => setAssignedToId(e.target.value)}
-            className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             <option value="">All Staff</option>
             {staffUsers.map((u) => (
@@ -320,7 +320,7 @@ export function AdminFollowUpsClient({
                     <div>
                       <span className="font-semibold text-[#153548]">{t.title}</span>
                       <span className="ml-2 text-[#52646C]">
-                        — {t.customer.name} ({t.priority})
+                        â€” {t.customer.name} ({t.priority})
                       </span>
                     </div>
                     <span className="font-semibold">{t.status}</span>

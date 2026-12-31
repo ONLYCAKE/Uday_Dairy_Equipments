@@ -112,7 +112,7 @@ export function AdminQuotationDetail({
   )}`;
 
   const mailUrl = `mailto:${quotation.customerEmail || ""}?subject=${encodeURIComponent(
-    `Quotation ${quotation.reference} — Uday Dairy Equipments`
+    `Quotation ${quotation.reference} â€” Uday Dairy Equipments`
   )}&body=${encodeURIComponent(
     `Hello ${quotation.customerName},\n\nPlease find attached quotation ${quotation.reference} (Total: INR ${quotation.grandTotal}) from Uday Dairy Equipments, Ahmedabad.\n\nNote: Please attach the downloaded PDF before sending.`
   )}`;
@@ -129,7 +129,7 @@ export function AdminQuotationDetail({
         {quotation.status === "DRAFT" && (
           <Link
             href={`/admin/quotations/${quotation.id}/edit`}
-            className="h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             Edit Draft
           </Link>
@@ -137,14 +137,14 @@ export function AdminQuotationDetail({
 
         <a
           href={`/api/v1/admin/quotations/${quotation.id}/pdf`}
-          className="h-10 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+          className="h-9 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1.5"
         >
           Download PDF
         </a>
 
         <Link
           href={`/admin/quotations/${quotation.id}/preview`}
-          className="h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+          className="h-9 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
         >
           <Printer className="w-4 h-4" />
           Preview
@@ -152,7 +152,7 @@ export function AdminQuotationDetail({
 
         <Link
           href={`/admin/quotations/${quotation.id}/history`}
-          className="h-10 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold inline-flex items-center gap-1.5"
+          className="h-9 px-4 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold inline-flex items-center gap-1.5"
         >
           Revision History
         </Link>
@@ -161,7 +161,7 @@ export function AdminQuotationDetail({
           <button
             type="button"
             onClick={() => setFollowUpOpen(true)}
-            className="h-10 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <CalendarPlus className="w-4 h-4" />
             Schedule Follow-up
@@ -173,7 +173,7 @@ export function AdminQuotationDetail({
             type="button"
             disabled={busy}
             onClick={handleApprove}
-            className="h-10 px-4 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <CheckCircle2 className="w-4 h-4" />
             Approve Quotation
@@ -186,14 +186,14 @@ export function AdminQuotationDetail({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-10 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-9 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <MessageSquare className="w-4 h-4" />
               Open WhatsApp Draft
             </a>
             <a
               href={mailUrl}
-              className="h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-9 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <Mail className="w-4 h-4" />
               Open Email Draft
@@ -202,7 +202,7 @@ export function AdminQuotationDetail({
               type="button"
               disabled={busy}
               onClick={() => handleShare("whatsapp")}
-              className="h-10 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold"
+              className="h-9 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold"
             >
               Confirm Sent (WhatsApp)
             </button>
@@ -210,7 +210,7 @@ export function AdminQuotationDetail({
               type="button"
               disabled={busy}
               onClick={() => handleShare("email")}
-              className="h-10 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold"
+              className="h-9 px-4 rounded-lg bg-[#153548] text-white text-xs font-semibold"
             >
               Confirm Sent (Email)
             </button>
@@ -218,7 +218,7 @@ export function AdminQuotationDetail({
               type="button"
               disabled={busy}
               onClick={handleRevise}
-              className="h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold"
+              className="h-9 px-4 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold"
             >
               Revise Quotation
             </button>
@@ -226,7 +226,7 @@ export function AdminQuotationDetail({
               type="button"
               disabled={busy}
               onClick={() => handleDecision("ACCEPTED")}
-              className="h-10 px-4 rounded-lg bg-[#166B51] text-white text-xs font-semibold"
+              className="h-9 px-4 rounded-lg bg-[#166B51] text-white text-xs font-semibold"
             >
               Mark Accepted
             </button>
@@ -234,7 +234,7 @@ export function AdminQuotationDetail({
               type="button"
               disabled={busy}
               onClick={() => handleDecision("REJECTED")}
-              className="h-10 px-4 rounded-lg border border-[#A82D35] text-[#A82D35] text-xs font-semibold"
+              className="h-9 px-4 rounded-lg border border-[#A82D35] text-[#A82D35] text-xs font-semibold"
             >
               Mark Rejected
             </button>

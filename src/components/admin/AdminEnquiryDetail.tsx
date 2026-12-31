@@ -141,7 +141,7 @@ export function AdminEnquiryDetail({
             <button
               type="button"
               onClick={() => setFollowUpOpen(true)}
-              className="h-10 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-9 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <CalendarPlus className="w-4 h-4" />
               Schedule Follow-up
@@ -149,7 +149,7 @@ export function AdminEnquiryDetail({
           )}
           <Link
             href={`/admin/quotations/new?enquiryId=${enquiry.id}`}
-            className="h-10 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-xs font-semibold inline-flex items-center"
+            className="h-9 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-xs font-semibold inline-flex items-center"
           >
             Create Quotation
           </Link>
@@ -196,7 +196,7 @@ export function AdminEnquiryDetail({
                   <span className="font-medium text-[#153548]">
                     {item.product?.nameEn || item.freeText || "Custom Item"}
                     {item.product?.sku ? ` (${item.product.sku})` : ""}
-                    {item.product && item.freeText ? ` — ${item.freeText}` : ""}
+                    {item.product && item.freeText ? ` â€” ${item.freeText}` : ""}
                   </span>
                   <span className="font-semibold text-[#166B51]">
                     Qty: {item.quantity ?? 1}{item.quantityUnit ? ` ${item.quantityUnit}` : ""}
@@ -222,7 +222,7 @@ export function AdminEnquiryDetail({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
             >
               {statuses.map((s) => (
                 <option key={s} value={s}>
@@ -237,7 +237,7 @@ export function AdminEnquiryDetail({
               type="date"
               value={nextFollowUpAt}
               onChange={(e) => setNextFollowUpAt(e.target.value)}
-              className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
           <div>
@@ -246,7 +246,7 @@ export function AdminEnquiryDetail({
               type="text"
               value={offlineQuoteReference}
               onChange={(e) => setOfflineQuoteReference(e.target.value)}
-              className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
           {isOwner && (
@@ -255,7 +255,7 @@ export function AdminEnquiryDetail({
               <select
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+                className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
               >
                 <option value="">Unassigned</option>
                 {staffUsers.map((u) => (
@@ -270,7 +270,7 @@ export function AdminEnquiryDetail({
         <button
           type="submit"
           disabled={saving}
-          className="h-11 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2"
+          className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2"
         >
           {saving && <Loader2 className="w-4 h-4 animate-spin" />}
           Save Changes
@@ -285,12 +285,12 @@ export function AdminEnquiryDetail({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Add a follow-up note..."
-            className="flex-1 h-11 px-3 rounded-lg border border-[#788C91] text-sm"
+            className="flex-1 h-9 px-3 rounded-lg border border-[#788C91] text-sm"
           />
           <button
             type="submit"
             disabled={addingNote}
-            className="h-11 px-5 rounded-lg bg-[#153548] text-white text-sm font-semibold"
+            className="h-9 px-5 rounded-lg bg-[#153548] text-white text-sm font-semibold"
           >
             Add Note
           </button>

@@ -3,22 +3,36 @@ import { getVerifiedActor } from "@/server/auth/guards";
 import { UserRole } from "@prisma/client";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminSalesPage() {
+export default async function AdminSalesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const actor = await getVerifiedActor();
   if (!actor) return null;
 
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+  const limit = 20;
+
   const isOwner = actor.role === UserRole.OWNER;
-  const sales = await db.sale.findMany({
-    where: isOwner ? undefined : { assignedToId: actor.id },
-    orderBy: { saleDate: "desc" },
-    take: 100,
-    include: {
-      customer: { select: { id: true, name: true, normalizedPhone: true } },
-    },
-  });
+  const where = isOwner ? undefined : { assignedToId: actor.id };
+  const [sales, totalCount] = await Promise.all([
+    db.sale.findMany({
+      where,
+      orderBy: { saleDate: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+      include: {
+        customer: { select: { id: true, name: true, normalizedPhone: true } },
+      },
+    }),
+    db.sale.count({ where }),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -80,6 +94,11 @@ export default async function AdminSalesPage() {
           </table>
         </div>
       )}
+      <AdminPagination
+        page={page}
+        totalPages={Math.max(1, Math.ceil(totalCount / limit))}
+        basePath="/admin/sales"
+      />
     </div>
   );
 }

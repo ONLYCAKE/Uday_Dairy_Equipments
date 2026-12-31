@@ -34,7 +34,9 @@ test.describe("Communication Centre Workflow", () => {
       path: "C:/Users/divy2/.gemini/antigravity/brain/e363dcbb-a072-4203-a2af-d3a62371a79e/scratch/communication-templates.png",
     });
 
-    const unauth = await request.get("/api/v1/admin/communications");
+    const unauthCtx = await page.context().browser()!.newContext({ storageState: { cookies: [], origins: [] } });
+    const unauth = await unauthCtx.request.get("/api/v1/admin/communications");
     expect(unauth.status()).toBe(401);
+    await unauthCtx.close();
   });
 });

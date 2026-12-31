@@ -5,19 +5,10 @@ test.describe("Customer Management & Offline Lead Workflow", () => {
     page,
   }) => {
     test.setTimeout(60000);
-    const email = process.env.TEST_ADMIN_EMAIL;
-    const password = process.env.TEST_ADMIN_PASSWORD;
-    test.skip(!email || !password, "TEST_ADMIN_EMAIL and TEST_ADMIN_PASSWORD must be set");
 
     const uniqueSuffix = String(Date.now()).slice(-6);
     const testPhone = `9000${uniqueSuffix}`;
     const testName = `E2E Dairy ${uniqueSuffix}`;
-
-    await page.goto("/admin/login");
-    await page.getByLabel("Email").fill(email!);
-    await page.getByLabel("Password").fill(password!);
-    await page.getByRole("button", { name: /sign in/i }).click();
-    await page.waitForURL("**/admin");
 
     // 1. Customer Directory
     await page.goto("/admin/customers");

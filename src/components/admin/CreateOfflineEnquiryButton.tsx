@@ -29,7 +29,7 @@ export function CreateOfflineEnquiryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="h-11 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
+        className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
       >
         <Plus className="w-4 h-4" />
         Create Enquiry

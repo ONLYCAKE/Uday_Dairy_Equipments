@@ -3,19 +3,32 @@ import { getVerifiedActor } from "@/server/auth/guards";
 import { UserRole } from "@prisma/client";
 import Link from "next/link";
 import { Plus } from "lucide-react";
+import { AdminPagination } from "@/components/admin/AdminPagination";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminQuotationsPage() {
+export default async function AdminQuotationsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const actor = await getVerifiedActor();
   if (!actor) return null;
 
+  const { page: pageParam } = await searchParams;
+  const page = Math.max(1, Number(pageParam) || 1);
+  const limit = 20;
+
   const where = actor.role === UserRole.STAFF ? { assignedToId: actor.id } : {};
-  const quotations = await db.quotation.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    take: 100,
-  });
+  const [quotations, totalCount] = await Promise.all([
+    db.quotation.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      take: limit,
+      skip: (page - 1) * limit,
+    }),
+    db.quotation.count({ where }),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -87,6 +100,11 @@ export default async function AdminQuotationsPage() {
           </table>
         </div>
       )}
+      <AdminPagination
+        page={page}
+        totalPages={Math.max(1, Math.ceil(totalCount / limit))}
+        basePath="/admin/quotations"
+      />
     </div>
   );
 }
