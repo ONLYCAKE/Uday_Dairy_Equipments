@@ -15,9 +15,23 @@ const phoneSchema = z
   });
 
 const baseEnquirySchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters")
+    .max(120)
+    .regex(/^[a-zA-Z\u0A80-\u0AFF\s.'-]+$/, "Name may only contain letters and spaces"),
   phone: phoneSchema,
-  district: z.string().trim().min(2, "City / district is required").max(100),
+  email: z.string().trim().email("Please enter a valid email address").optional().or(z.literal("")),
+  preferredChannel: z.enum(["phone", "whatsapp", "email"]).optional().default("phone"),
+  country: z.string().trim().max(80).optional().or(z.literal("")),
+  stateName: z.string().trim().max(80).optional().or(z.literal("")),
+  district: z
+    .string()
+    .trim()
+    .min(2, "City / district is required")
+    .max(100)
+    .regex(/^[a-zA-Z\u0A80-\u0AFF\s.,-]+$/, "City / district may only contain letters and spaces"),
   customerType: z.string().trim().max(60).optional().or(z.literal("")),
   businessName: z.string().trim().max(160).optional().or(z.literal("")),
   requirement: z.string().trim().max(2000).optional().or(z.literal("")),
@@ -78,6 +92,16 @@ export const publicEnquirySchema = z
     generalEnquirySchema,
   ])
   .superRefine((data, ctx) => {
+    if (
+      data.preferredChannel === "email" &&
+      (!data.email || data.email.trim().length === 0)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Email is required when email is selected as preferred contact method",
+        path: ["email"],
+      });
+    }
     if (
       data.type === "WHOLESALE" &&
       (!data.items || data.items.length === 0) &&

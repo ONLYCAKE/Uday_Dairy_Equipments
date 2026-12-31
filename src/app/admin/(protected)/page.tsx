@@ -20,7 +20,11 @@ export default async function AdminDashboardPage() {
     "IN_PROGRESS",
   ];
 
-  const [total, newCount, quotedCount, wonCount, serviceOpenCount, followUpDueCount] =
+  const istStr = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const startOfToday = new Date(`${istStr}T00:00:00+05:30`);
+  const endOfToday = new Date(`${istStr}T23:59:59.999+05:30`);
+
+  const [total, newCount, quotedCount, wonCount, serviceOpenCount, followUpTodayCount, followUpOverdueCount] =
     await Promise.all([
       db.enquiry.count({ where }),
       db.enquiry.count({ where: { ...where, status: { in: ["NEW", "RECEIVED"] } } }),
@@ -33,11 +37,18 @@ export default async function AdminDashboardPage() {
           status: { in: ["RECEIVED", "ASSESSED", "IN_PROGRESS"] },
         },
       }),
-      db.enquiry.count({
+      db.followUpTask.count({
         where: {
           ...where,
-          status: { in: openStatuses },
-          nextFollowUpAt: { lte: new Date() },
+          status: "PENDING",
+          dueAt: { gte: startOfToday, lte: endOfToday },
+        },
+      }),
+      db.followUpTask.count({
+        where: {
+          ...where,
+          status: "PENDING",
+          dueAt: { lt: startOfToday },
         },
       }),
     ]);
@@ -48,7 +59,8 @@ export default async function AdminDashboardPage() {
     { label: "Quoted", value: quotedCount },
     { label: "Won", value: wonCount },
     { label: "Service Open", value: serviceOpenCount },
-    { label: "Follow-ups Due", value: followUpDueCount },
+    { label: "Follow-ups Today", value: followUpTodayCount },
+    { label: "Overdue Follow-ups", value: followUpOverdueCount },
   ];
 
   return (
@@ -66,6 +78,56 @@ export default async function AdminDashboardPage() {
         >
           Manage Enquiries
         </Link>
+      </div>
+
+      <div className="bg-white border border-[#DCE4E2] rounded-xl p-5 space-y-3">
+        <h2 className="text-sm font-bold text-[#153548]">
+          Quick Actions / ઝડપી ક્રિયાઓ
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+          <Link
+            href="/admin/customers"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Add Customer
+            <span className="block text-[11px] font-normal text-[#52646C]">ગ્રાહક ઉમેરો</span>
+          </Link>
+          <Link
+            href="/admin/enquiries"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Create Enquiry
+            <span className="block text-[11px] font-normal text-[#52646C]">પૂછપરછ</span>
+          </Link>
+          <Link
+            href="/admin/quotations/new"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Create Quotation
+            <span className="block text-[11px] font-normal text-[#52646C]">ક્વોટેશન</span>
+          </Link>
+          <Link
+            href="/admin/follow-ups"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Schedule Follow-up
+            <span className="block text-[11px] font-normal text-[#52646C]">ફોલો-અપ</span>
+          </Link>
+          <Link
+            href="/admin/communications"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Log Communication
+            <span className="block text-[11px] font-normal text-[#52646C]">સંદેશાવ્યવહાર</span>
+          </Link>
+          <Link
+            href="/admin/service-requests"
+            className="p-3 rounded-lg border border-[#DCE4E2] hover:border-[#16745B] hover:bg-[#F6F7F4] font-semibold text-[#153548]"
+          >
+            Service Requests
+            <span className="block text-[11px] font-normal text-[#52646C]">સર્વિસ</span>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

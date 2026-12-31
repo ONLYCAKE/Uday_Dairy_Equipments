@@ -20,11 +20,13 @@
   },
   "dependencies": {
     "@prisma/client": "6.5.0",
+    "@types/pdfkit": "^0.17.7",
     "bcryptjs": "3.0.2",
     "clsx": "2.1.1",
     "lucide-react": "0.483.0",
     "next": "^15.5.31",
     "next-auth": "5.0.0-beta.25",
+    "pdfkit": "^0.21.0",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "tailwind-merge": "3.0.2",

@@ -32,8 +32,17 @@ export default async function AdminProtectedLayout({
             <Link href="/admin" className="block px-3 py-2 rounded-lg hover:bg-white/10">
               Dashboard
             </Link>
+            <Link href="/admin/pipeline" className="block px-3 py-2 rounded-lg hover:bg-white/10">
+              Sales Pipeline
+            </Link>
             <Link href="/admin/enquiries" className="block px-3 py-2 rounded-lg hover:bg-white/10">
               Enquiries &amp; CRM
+            </Link>
+            <Link href="/admin/quotations" className="block px-3 py-2 rounded-lg hover:bg-white/10">
+              Quotations
+            </Link>
+            <Link href="/admin/follow-ups" className="block px-3 py-2 rounded-lg hover:bg-white/10">
+              Follow-ups
             </Link>
             <Link href="/admin/customers" className="block px-3 py-2 rounded-lg hover:bg-white/10">
               Customers

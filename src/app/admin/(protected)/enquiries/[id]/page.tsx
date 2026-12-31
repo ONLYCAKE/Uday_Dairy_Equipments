@@ -15,19 +15,32 @@ export default async function AdminEnquiryDetailPage({
   if (!actor) redirect("/admin/login");
 
   const { id } = await params;
-  const enquiry = await db.enquiry.findUnique({
-    where: { id },
-    include: {
-      product: { select: { nameEn: true } },
-      serviceRequest: {
-        select: { machineType: true, brandModel: true, issueText: true },
+  const [enquiry, staffUsers] = await Promise.all([
+    db.enquiry.findUnique({
+      where: { id },
+      include: {
+        product: { select: { nameEn: true } },
+        customer: { select: { email: true, preferredChannel: true } },
+        items: {
+          include: { product: { select: { nameEn: true, sku: true } } },
+        },
+        serviceRequest: {
+          select: { machineType: true, brandModel: true, issueText: true },
+        },
+        activities: {
+          orderBy: { createdAt: "desc" },
+          include: { actor: { select: { name: true } } },
+        },
       },
-      activities: {
-        orderBy: { createdAt: "desc" },
-        include: { actor: { select: { name: true } } },
-      },
-    },
-  });
+    }),
+    actor.role === UserRole.OWNER
+      ? db.user.findMany({
+          where: { active: true },
+          orderBy: { name: "asc" },
+          select: { id: true, name: true, role: true },
+        })
+      : Promise.resolve([]),
+  ]);
 
   if (!enquiry) notFound();
   if (actor.role === UserRole.STAFF && enquiry.assignedToId !== actor.id) {
@@ -36,8 +49,11 @@ export default async function AdminEnquiryDetailPage({
 
   return (
     <AdminEnquiryDetail
+      isOwner={actor.role === UserRole.OWNER}
+      staffUsers={staffUsers}
       enquiry={{
         ...enquiry,
+        customerId: enquiry.customerId,
         nextFollowUpAt: enquiry.nextFollowUpAt
           ? enquiry.nextFollowUpAt.toISOString()
           : null,

@@ -95,10 +95,10 @@ test.describe("Uday Dairy Equipments — End-to-End Functional Audit", () => {
     const key = `e2e-test-${Date.now()}`;
     const payload = {
       type: "GENERAL",
-      name: "[TEST] Audit User",
+      name: "Test Audit User",
       phone: "9974396581",
       district: "Ahmedabad",
-      requirement: "[TEST] Automated E2E audit enquiry",
+      requirement: "Automated E2E audit enquiry",
       idempotencyKey: key,
       receiptNoticeAccepted: true,
     };

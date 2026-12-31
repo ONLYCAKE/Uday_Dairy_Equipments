@@ -1,27 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Noto_Sans_Gujarati } from "next/font/google";
 import "./globals.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const notoGujarati = Noto_Sans_Gujarati({
-  subsets: ["gujarati"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-gujarati",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -43,10 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${inter.variable} ${notoGujarati.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-screen antialiased flex flex-col">
         <script
           type="application/ld+json"

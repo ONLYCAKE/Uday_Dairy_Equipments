@@ -3,20 +3,56 @@
 import { useState, useRef } from "react";
 import { AlertCircle, CheckCircle2, Phone, Loader2 } from "lucide-react";
 
+interface ProductOption {
+  id: string;
+  nameEn: string;
+  sku?: string | null;
+}
+
 interface EnquiryFormProps {
   type: "RETAIL" | "WHOLESALE" | "SERVICE" | "GENERAL";
   productId?: string;
   productName?: string;
+  availableProducts?: ProductOption[];
   phonePrimary: string;
   title?: string;
   submitLabel?: string;
   locale?: "en" | "gu";
 }
 
+const GEO_DATA: Record<string, Record<string, string[]>> = {
+  India: {
+    Gujarat: [
+      "Ahmedabad",
+      "Anand",
+      "Banaskantha",
+      "Bhavnagar",
+      "Gandhinagar",
+      "Jamnagar",
+      "Junagadh",
+      "Kutch",
+      "Mehsana",
+      "Patan",
+      "Rajkot",
+      "Sabarkantha",
+      "Surat",
+      "Vadodara",
+      "Other Gujarat City",
+    ],
+    Maharashtra: ["Mumbai", "Pune", "Nashik", "Nagpur", "Other"],
+    Rajasthan: ["Jaipur", "Udaipur", "Jodhpur", "Other"],
+    "Other State": ["Other City"],
+  },
+  Other: {
+    Other: ["Other City"],
+  },
+};
+
 export function EnquiryForm({
   type,
   productId,
   productName,
+  availableProducts = [],
   phonePrimary,
   title = "Send an Enquiry",
   submitLabel = "Submit Enquiry",
@@ -25,7 +61,14 @@ export function EnquiryForm({
   const isGu = locale === "gu";
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [district, setDistrict] = useState("");
+  const [email, setEmail] = useState("");
+  const [preferredChannel, setPreferredChannel] = useState<"phone" | "whatsapp" | "email">("phone");
+  const [country, setCountry] = useState("India");
+  const [stateName, setStateName] = useState("Gujarat");
+  const [district, setDistrict] = useState("Ahmedabad");
+  const [rfqRows, setRfqRows] = useState<Array<{ productId: string; freeText: string; quantity: number }>>([
+    { productId: availableProducts[0]?.id || "", freeText: "", quantity: 1 },
+  ]);
   const [customerType, setCustomerType] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [requirement, setRequirement] = useState(
@@ -53,6 +96,31 @@ export function EnquiryForm({
     e.preventDefault();
     setErrorMsg(null);
     setFieldErrors({});
+
+    const localErrors: Record<string, string[]> = {};
+    if (!name.trim() || name.trim().length < 2 || !/^[a-zA-Z\u0A80-\u0AFF\s.'-]+$/.test(name.trim())) {
+      localErrors.name = [isGu ? "માન્ય નામ દાખલ કરો (ફક્ત અક્ષરો)." : "Please enter a valid name (letters only)."];
+    }
+    const digits = phone.replace(/\D/g, "");
+    if (!/^[+\d\s().-]+$/.test(phone.trim()) || digits.length < 7 || digits.length > 15) {
+      localErrors.phone = [isGu ? "માન્ય ફોન નંબર દાખલ કરો (7-15 અંક)." : "Please enter a valid phone number (7–15 digits, no letters/symbols)."];
+    }
+    if (!district.trim() || district.trim().length < 2 || !/^[a-zA-Z\u0A80-\u0AFF\s.,-]+$/.test(district.trim())) {
+      localErrors.district = [isGu ? "માન્ય શહેર / જિલ્લો દાખલ કરો." : "Please enter a valid city / district (letters only)."];
+    }
+    if (preferredChannel === "email" && (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))) {
+      localErrors.email = [isGu ? "માન્ય ઈમેલ સરનામું દાખલ કરો." : "Please enter a valid email address."];
+    }
+    if (!noticeAccepted) {
+      localErrors.receiptNoticeAccepted = [isGu ? "કૃપા કરીને સંપર્ક સંમતિ આપો." : "Please acknowledge the contact notice before submitting."];
+    }
+
+    if (Object.keys(localErrors).length > 0) {
+      setFieldErrors(localErrors);
+      setErrorMsg(isGu ? "કૃપા કરીને હાઇલાઇટ કરેલી વિગતો સુધારો." : "Please check the highlighted fields.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -60,6 +128,10 @@ export function EnquiryForm({
         type,
         name,
         phone,
+        email: email.trim() || undefined,
+        preferredChannel,
+        country,
+        stateName,
         district,
         customerType,
         businessName,
@@ -76,25 +148,19 @@ export function EnquiryForm({
         payload.issueText = issueText;
       }
 
-      if (type === "WHOLESALE" && wholesaleQty) {
-        const qtyNum = Number(wholesaleQty);
-        if (!Number.isInteger(qtyNum) || qtyNum <= 0) {
-          setErrorMsg(
-            isGu
-              ? "જથ્થો પૂર્ણાંક (whole number) હોવો જરૂરી છે."
-              : "Estimated quantity must be a positive whole number."
-          );
-          setSubmitting(false);
-          return;
+      if (type === "WHOLESALE") {
+        const validRows = rfqRows.filter((r) => r.productId || r.freeText.trim().length >= 2);
+        if (validRows.length > 0) {
+          payload.items = validRows.map((r) => {
+            const prod = availableProducts.find((p) => p.id === r.productId);
+            return {
+              productId: r.productId || undefined,
+              freeText: r.freeText.trim() || prod?.nameEn || "Wholesale equipment",
+              quantity: Math.max(1, Math.floor(r.quantity)),
+              quantityUnit: "units",
+            };
+          });
         }
-        payload.items = [
-          {
-            productId: productId || undefined,
-            freeText: requirement || "Wholesale equipment enquiry",
-            quantity: qtyNum,
-            quantityUnit: "units",
-          },
-        ];
       }
 
       const res = await fetch("/api/v1/enquiries", {
@@ -254,26 +320,232 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label htmlFor="enq-country" className="block text-sm font-medium text-[#172B36] mb-1.5">
+            {isGu ? "દેશ" : "Country"} <span className="text-[#A82D35]">*</span>
+          </label>
+          <select
+            id="enq-country"
+            value={country}
+            onChange={(e) => {
+              const nextCountry = e.target.value;
+              setCountry(nextCountry);
+              const firstState = Object.keys(GEO_DATA[nextCountry])[0];
+              setStateName(firstState);
+              setDistrict(GEO_DATA[nextCountry][firstState][0]);
+            }}
+            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+          >
+            {Object.keys(GEO_DATA).map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="enq-state" className="block text-sm font-medium text-[#172B36] mb-1.5">
+            {isGu ? "રાજ્ય" : "State"} <span className="text-[#A82D35]">*</span>
+          </label>
+          <select
+            id="enq-state"
+            value={stateName}
+            onChange={(e) => {
+              const nextState = e.target.value;
+              setStateName(nextState);
+              setDistrict(GEO_DATA[country][nextState][0]);
+            }}
+            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+          >
+            {Object.keys(GEO_DATA[country] || {}).map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+
         <div>
           <label htmlFor="enq-district" className="block text-sm font-medium text-[#172B36] mb-1.5">
             {isGu ? "શહેર / જિલ્લો" : "City / District"} <span className="text-[#A82D35]">*</span>
           </label>
-          <input
+          <select
             id="enq-district"
-            type="text"
-            required
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            placeholder="e.g. Ahmedabad, Anand, Rajkot"
             className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
-          />
+          >
+            {(GEO_DATA[country]?.[stateName] || ["Other"]).map((city) => (
+              <option key={city} value={city}>{city}</option>
+            ))}
+          </select>
           {fieldErrors.district && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.district[0]}</p>
           )}
         </div>
+      </div>
+
+      {type === "WHOLESALE" && availableProducts.length > 0 && (
+        <div className="space-y-3 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="block text-sm font-semibold text-[#172B36]">
+              {isGu ? "પ્રોડક્ટ્સ અને જથ્થો" : "Products & Quantities"}
+            </span>
+            <button
+              type="button"
+              onClick={() =>
+                setRfqRows((prev) => [
+                  ...prev,
+                  { productId: "", freeText: "", quantity: 1 },
+                ])
+              }
+              className="px-3 py-1.5 rounded-lg bg-[#153548] text-white text-xs font-medium hover:bg-[#1E4A63] transition-colors"
+            >
+              {isGu ? "+ પ્રોડક્ટ ઉમેરો" : "+ Add Product Row"}
+            </button>
+          </div>
+
+          {rfqRows.map((row, idx) => (
+            <div
+              key={idx}
+              className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-start bg-white p-3 rounded-lg border border-[#E2E8F0]"
+            >
+              <div className="sm:col-span-6">
+                <label
+                  htmlFor={`enq-rfq-prod-${idx}`}
+                  className="block text-xs font-medium text-[#475569] mb-1"
+                >
+                  {isGu ? "પ્રોડક્ટ" : "Product"}
+                </label>
+                <select
+                  id={`enq-rfq-prod-${idx}`}
+                  value={row.productId}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setRfqRows((prev) =>
+                      prev.map((r, i) => (i === idx ? { ...r, productId: val } : r))
+                    );
+                  }}
+                  className="w-full h-10 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+                >
+                  <option value="">
+                    {isGu ? "-- પ્રોડક્ટ પસંદ કરો --" : "-- Select product --"}
+                  </option>
+                  {availableProducts.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.nameEn} {p.sku ? `(${p.sku})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor={`enq-rfq-qty-${idx}`}
+                  className="block text-xs font-medium text-[#475569] mb-1"
+                >
+                  {isGu ? "જથ્થો" : "Qty"}
+                </label>
+                <input
+                  id={`enq-rfq-qty-${idx}`}
+                  type="number"
+                  min={1}
+                  value={row.quantity}
+                  onChange={(e) => {
+                    const qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+                    setRfqRows((prev) =>
+                      prev.map((r, i) => (i === idx ? { ...r, quantity: qty } : r))
+                    );
+                  }}
+                  className="w-full h-10 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+                />
+              </div>
+
+              <div className="sm:col-span-3">
+                <label
+                  htmlFor={`enq-rfq-note-${idx}`}
+                  className="block text-xs font-medium text-[#475569] mb-1"
+                >
+                  {isGu ? "મોડેલ / નોંધ" : "Model / Note"}
+                </label>
+                <input
+                  id={`enq-rfq-note-${idx}`}
+                  type="text"
+                  value={row.freeText}
+                  onChange={(e) => {
+                    const note = e.target.value;
+                    setRfqRows((prev) =>
+                      prev.map((r, i) => (i === idx ? { ...r, freeText: note } : r))
+                    );
+                  }}
+                  placeholder={isGu ? "વૈકલ્પિક" : "Optional"}
+                  className="w-full h-10 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+                />
+              </div>
+
+              <div className="sm:col-span-1 flex sm:justify-end sm:pt-5">
+                {rfqRows.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label={`Remove row ${idx + 1}`}
+                    onClick={() =>
+                      setRfqRows((prev) => prev.filter((_, i) => i !== idx))
+                    }
+                    className="px-2.5 py-2 rounded-lg text-xs font-medium text-[#A82D35] hover:bg-[#FEE2E2] transition-colors"
+                  >
+                    &times;
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label htmlFor="enq-preferred-channel" className="block text-sm font-medium text-[#172B36] mb-1.5">
+            {isGu ? "સંપર્ક માટે પસંદગીનું માધ્યમ" : "Preferred Contact Method"}
+          </label>
+          <select
+            id="enq-preferred-channel"
+            value={preferredChannel}
+            onChange={(e) =>
+              setPreferredChannel(e.target.value as "phone" | "whatsapp" | "email")
+            }
+            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+          >
+            <option value="phone">{isGu ? "ફોન કૉલ" : "Phone Call"}</option>
+            <option value="whatsapp">{isGu ? "વોટ્સએપ" : "WhatsApp"}</option>
+            <option value="email">{isGu ? "ઈમેલ" : "Email"}</option>
+          </select>
+        </div>
 
         <div>
+          <label htmlFor="enq-email" className="block text-sm font-medium text-[#172B36] mb-1.5">
+            {isGu ? "ઈમેલ સરનામું" : "Email Address"}{" "}
+            {preferredChannel === "email" ? (
+              <span className="text-[#A82D35]">*</span>
+            ) : (
+              <span className="text-xs text-[#64748B]">
+                ({isGu ? "વૈકલ્પિક" : "optional"})
+              </span>
+            )}
+          </label>
+          <input
+            id="enq-email"
+            type="email"
+            required={preferredChannel === "email"}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="name@example.com"
+            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+          />
+          {fieldErrors.email && (
+            <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.email[0]}</p>
+          )}
+        </div>
+      </div>
+
+      <div>
           <label htmlFor="enq-ctype" className="block text-sm font-medium text-[#172B36] mb-1.5">
             Buyer / Customer Type
           </label>
@@ -291,36 +563,19 @@ export function EnquiryForm({
             <option value="Other">Other</option>
           </select>
         </div>
-      </div>
 
       {type === "WHOLESALE" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="enq-biz" className="block text-sm font-medium text-[#172B36] mb-1.5">
-              Business / Dairy Name
-            </label>
-            <input
-              id="enq-biz"
-              type="text"
-              value={businessName}
-              onChange={(e) => setBusinessName(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
-            />
-          </div>
-          <div>
-            <label htmlFor="enq-qty" className="block text-sm font-medium text-[#172B36] mb-1.5">
-              Estimated Quantity (optional)
-            </label>
-            <input
-              id="enq-qty"
-              type="number"
-              min={1}
-              value={wholesaleQty}
-              onChange={(e) => setWholesaleQty(e.target.value)}
-              placeholder="e.g. 10"
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
-            />
-          </div>
+        <div>
+          <label htmlFor="enq-biz" className="block text-sm font-medium text-[#172B36] mb-1.5">
+            {isGu ? "વ્યવસાય / ડેરીનું નામ" : "Business / Dairy Name"}
+          </label>
+          <input
+            id="enq-biz"
+            type="text"
+            value={businessName}
+            onChange={(e) => setBusinessName(e.target.value)}
+            className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-base"
+          />
         </div>
       )}
 

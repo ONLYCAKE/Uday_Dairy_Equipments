@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2, CalendarPlus } from "lucide-react";
+import { FollowUpFormModal } from "./FollowUpFormModal";
 
 const SALES_STATUSES = ["NEW", "CONTACTED", "QUOTED", "FOLLOW_UP", "WON", "LOST", "CLOSED"];
 const SERVICE_STATUSES = ["RECEIVED", "ASSESSED", "IN_PROGRESS", "REFERRED", "RESOLVED", "CLOSED"];
@@ -18,12 +19,20 @@ interface Activity {
   actor: { name: string } | null;
 }
 
+interface StaffOption {
+  id: string;
+  name: string;
+  role: string;
+}
+
 interface EnquiryDetail {
   id: string;
   reference: string;
   type: string;
   status: string;
+  assignedToId: string | null;
   customerName: string;
+  customerId?: string;
   customerPhone: string;
   customerDistrict: string | null;
   customerType: string | null;
@@ -32,15 +41,32 @@ interface EnquiryDetail {
   offlineQuoteReference: string | null;
   nextFollowUpAt: string | null;
   product: { nameEn: string } | null;
+  customer?: { email: string | null; preferredChannel: string | null } | null;
+  items?: Array<{
+    id: string;
+    quantity: number | null;
+    quantityUnit: string | null;
+    freeText: string | null;
+    product: { nameEn: string; sku: string | null } | null;
+  }>;
   serviceRequest: { machineType: string | null; brandModel: string | null; issueText: string } | null;
   activities: Activity[];
 }
 
-export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
+export function AdminEnquiryDetail({
+  enquiry,
+  isOwner = false,
+  staffUsers = [],
+}: {
+  enquiry: EnquiryDetail;
+  isOwner?: boolean;
+  staffUsers?: StaffOption[];
+}) {
   const router = useRouter();
   const statuses = enquiry.type === "SERVICE" ? SERVICE_STATUSES : SALES_STATUSES;
 
   const [status, setStatus] = useState(enquiry.status);
+  const [assignedToId, setAssignedToId] = useState(enquiry.assignedToId || "");
   const [offlineQuoteReference, setOfflineQuoteReference] = useState(
     enquiry.offlineQuoteReference || ""
   );
@@ -51,6 +77,7 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
   const [saving, setSaving] = useState(false);
   const [addingNote, setAddingNote] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [followUpOpen, setFollowUpOpen] = useState(false);
 
   async function handleUpdate(e: React.FormEvent) {
     e.preventDefault();
@@ -62,6 +89,7 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           status,
+          ...(isOwner ? { assignedToId: assignedToId || null } : {}),
           offlineQuoteReference: offlineQuoteReference || null,
           nextFollowUpAt: nextFollowUpAt ? new Date(nextFollowUpAt).toISOString() : null,
         }),
@@ -99,13 +127,33 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
 
   return (
     <div className="space-y-6 max-w-4xl">
-      <div>
-        <Link href="/admin/enquiries" className="text-xs text-[#16745B] hover:underline">
-          &larr; Back to Enquiries
-        </Link>
-        <h1 className="text-2xl font-bold text-[#153548] mt-1">
-          {enquiry.reference} ({enquiry.type})
-        </h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <Link href="/admin/enquiries" className="text-xs text-[#16745B] hover:underline">
+            &larr; Back to Enquiries
+          </Link>
+          <h1 className="text-2xl font-bold text-[#153548] mt-1">
+            {enquiry.reference} ({enquiry.type})
+          </h1>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {enquiry.customerId && (
+            <button
+              type="button"
+              onClick={() => setFollowUpOpen(true)}
+              className="h-10 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1.5"
+            >
+              <CalendarPlus className="w-4 h-4" />
+              Schedule Follow-up
+            </button>
+          )}
+          <Link
+            href={`/admin/quotations/new?enquiryId=${enquiry.id}`}
+            className="h-10 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-xs font-semibold inline-flex items-center"
+          >
+            Create Quotation
+          </Link>
+        </div>
       </div>
 
       {msg && (
@@ -128,9 +176,36 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
           <p>{enquiry.customerDistrict || "-"}</p>
         </div>
         <div>
+          <p className="text-xs text-[#52646C]">Email</p>
+          <p>{enquiry.customer?.email || "-"}</p>
+        </div>
+        <div>
+          <p className="text-xs text-[#52646C]">Preferred Contact</p>
+          <p className="capitalize">{enquiry.customer?.preferredChannel || "-"}</p>
+        </div>
+        <div>
           <p className="text-xs text-[#52646C]">Product</p>
           <p>{enquiry.product?.nameEn || "-"}</p>
         </div>
+        {enquiry.items && enquiry.items.length > 0 && (
+          <div className="sm:col-span-2">
+            <p className="text-xs text-[#52646C] mb-1">Requested Products &amp; Quantities</p>
+            <ul className="divide-y divide-[#DCE4E2] border border-[#DCE4E2] rounded-lg bg-[#F8FAFC]">
+              {enquiry.items.map((item) => (
+                <li key={item.id} className="px-3 py-2 flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#153548]">
+                    {item.product?.nameEn || item.freeText || "Custom Item"}
+                    {item.product?.sku ? ` (${item.product.sku})` : ""}
+                    {item.product && item.freeText ? ` — ${item.freeText}` : ""}
+                  </span>
+                  <span className="font-semibold text-[#166B51]">
+                    Qty: {item.quantity ?? 1}{item.quantityUnit ? ` ${item.quantityUnit}` : ""}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="sm:col-span-2">
           <p className="text-xs text-[#52646C]">Requirement / Issue</p>
           <p className="mt-1 whitespace-pre-line">
@@ -174,6 +249,23 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
               className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
+          {isOwner && (
+            <div>
+              <label className="block text-xs font-medium text-[#52646C] mb-1">Assign to Staff</label>
+              <select
+                value={assignedToId}
+                onChange={(e) => setAssignedToId(e.target.value)}
+                className="w-full h-11 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+              >
+                <option value="">Unassigned</option>
+                {staffUsers.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.name} ({u.role})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
         <button
           type="submit"
@@ -210,13 +302,42 @@ export function AdminEnquiryDetail({ enquiry }: { enquiry: EnquiryDetail }) {
                 <span>
                   <strong>{a.action}</strong> {a.actor ? `by ${a.actor.name}` : ""}
                 </span>
-                <span>{new Date(a.createdAt).toLocaleString()}</span>
+                <span>
+                  {new Date(a.createdAt).toLocaleString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                  })}
+                </span>
               </div>
               {a.note && <p className="mt-1 text-[#172B36]">{a.note}</p>}
             </li>
           ))}
         </ul>
       </div>
+
+      {enquiry.customerId && (
+        <FollowUpFormModal
+          open={followUpOpen}
+          onClose={() => setFollowUpOpen(false)}
+          onSaved={() => {
+            setMsg("Follow-up scheduled.");
+            router.refresh();
+          }}
+          customers={[
+            {
+              id: enquiry.customerId,
+              name: enquiry.customerName,
+              normalizedPhone: enquiry.customerPhone,
+            },
+          ]}
+          staffUsers={[]}
+          isOwner={isOwner}
+          initialData={{
+            customerId: enquiry.customerId,
+            enquiryId: enquiry.id,
+            title: `Follow up on ${enquiry.reference}`,
+          }}
+        />
+      )}
     </div>
   );
 }

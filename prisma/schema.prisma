@@ -56,9 +56,13 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  assignedEnquiries Enquiry[]      @relation("AssignedEnquiries")
-  activities        LeadActivity[] @relation("ActorActivities")
-  auditLogs         AuditLog[]     @relation("ActorAuditLogs")
+  assignedEnquiries Enquiry[]             @relation("AssignedEnquiries")
+  assignedCustomers Customer[]            @relation("CustomerAssignee")
+  assignedFollowUps FollowUpTask[]        @relation("FollowUpAssignee")
+  createdFollowUps  FollowUpTask[]        @relation("FollowUpCreator")
+  activities        LeadActivity[]        @relation("ActorActivities")
+  auditLogs         AuditLog[]            @relation("ActorAuditLogs")
+  communications    CommunicationRecord[] @relation("CommunicationActor")
 
   @@index([email])
   @@index([role, active])
@@ -184,21 +188,45 @@ model ProductRelation {
 }
 
 model Customer {
-  id               String   @id @default(cuid())
-  name             String
-  normalizedPhone  String
-  district         String?
-  buyerType        String?
-  businessName     String?
-  marketingConsent Boolean  @default(false)
-  notes            String?
-  createdAt        DateTime @default(now())
-  updatedAt        DateTime @updatedAt
+  id                    String    @id @default(cuid())
+  name                  String
+  normalizedPhone       String
+  secondaryPhone        String?
+  email                 String?
+  district              String?
+  city                  String?
+  address               String?
+  gstin                 String?
+  buyerType             String?
+  businessName          String?
+  preferredLanguage     String    @default("en")
+  preferredChannel      String    @default("phone")
+  leadSource            String    @default("website")
+  marketingConsent      Boolean   @default(false)
+  notes                 String?
+  assignedToId          String?
+  relationshipStatus    String    @default("PROSPECT")
+  relationshipStartYear Int?
+  isStartYearApprox     Boolean   @default(false)
+  productInterests      String?
+  referredByCustomerId  String?
+  verifiedAt            DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
-  enquiries Enquiry[]
+  assignedTo        User?                 @relation("CustomerAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  referredBy        Customer?             @relation("CustomerReferrals", fields: [referredByCustomerId], references: [id], onDelete: SetNull)
+  referrals         Customer[]            @relation("CustomerReferrals")
+  enquiries         Enquiry[]
+  followUps         FollowUpTask[]
+  communications    CommunicationRecord[]
+  CustomerEquipment CustomerEquipment[]
+  Sale              Sale[]
 
   @@index([normalizedPhone])
+  @@index([email])
   @@index([name])
+  @@index([assignedToId])
 }
 
 model Enquiry {
@@ -227,9 +255,9 @@ model Enquiry {
   createdAt             DateTime      @default(now())
   updatedAt             DateTime      @updatedAt
 
-  customer       Customer            @relation(fields: [customerId], references: [id], onDelete: Restrict)
-  product        Product?            @relation(fields: [productId], references: [id], onDelete: SetNull)
-  assignedTo     User?               @relation("AssignedEnquiries", fields: [assignedToId], references: [id], onDelete: SetNull)
+  customer       Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  product        Product?             @relation(fields: [productId], references: [id], onDelete: SetNull)
+  assignedTo     User?                @relation("AssignedEnquiries", fields: [assignedToId], references: [id], onDelete: SetNull)
   items          EnquiryItem[]
   serviceRequest ServiceRequest?
   activities     LeadActivity[]
@@ -256,14 +284,23 @@ model EnquiryItem {
 }
 
 model ServiceRequest {
-  id         String   @id @default(cuid())
-  enquiryId  String   @unique
-  machineType String?
-  brandModel String?
-  issueText  String
-  resolution String?
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id              String    @id @default(cuid())
+  enquiryId       String    @unique
+  machineType     String?
+  brandModel      String?
+  issueText       String
+  resolution      String?
+  serviceType     String?
+  priority        String    @default("MEDIUM")
+  equipmentId     String?
+  scheduledAt     DateTime?
+  diagnosis       String?
+  workPerformed   String?
+  sparePartsNotes String?
+  estimatedCost   Decimal?  @db.Decimal(12, 2)
+  finalCharge     Decimal?  @db.Decimal(12, 2)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
 }
@@ -367,4 +404,303 @@ model CustomerReview {
   updatedAt    DateTime  @updatedAt
 
   @@index([isApproved, rating])
+}
+
+enum FollowUpStatus {
+  PENDING
+  COMPLETED
+  RESCHEDULED
+  CANCELLED
+}
+
+model FollowUpTask {
+  id                 String         @id @default(cuid())
+  customerId         String
+  enquiryId          String?
+  quotationId        String?
+  title              String
+  description        String?
+  dueAt              DateTime
+  assignedToId       String?
+  createdById        String?
+  priority           String         @default("MEDIUM")
+  contactMethod      String         @default("phone")
+  status             FollowUpStatus @default(PENDING)
+  outcome            String?
+  completionNotes    String?
+  completedAt        DateTime?
+  cancellationReason String?
+  rescheduleHistory  Json?
+  reminderAt         DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  assignedTo User?    @relation("FollowUpAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy  User?    @relation("FollowUpCreator", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([status, dueAt])
+  @@index([assignedToId, status])
+  @@index([customerId])
+}
+
+enum QuotationStatus {
+  DRAFT
+  APPROVED
+  SENT
+  NEGOTIATION
+  ACCEPTED
+  REJECTED
+  EXPIRED
+  CANCELLED
+}
+
+model QuotationSequence {
+  year       Int @id
+  lastNumber Int @default(0)
+}
+
+model Quotation {
+  id                String          @id @default(cuid())
+  reference         String          @unique
+  revisionNumber    Int             @default(1)
+  parentQuotationId String?
+  customerId        String
+  enquiryId         String?
+  assignedToId      String?
+  createdById       String
+  approvedById      String?
+  approvedAt        DateTime?
+  status            QuotationStatus @default(DRAFT)
+  currency          String          @default("INR")
+  quotationDate     DateTime        @default(now())
+  expiryDate        DateTime?
+  taxMode           String          @default("UNCONFIRMED")
+  subtotal          Decimal         @db.Decimal(12, 2)
+  discountTotal     Decimal         @default(0) @db.Decimal(12, 2)
+  taxTotal          Decimal         @default(0) @db.Decimal(12, 2)
+  freightCharges    Decimal         @default(0) @db.Decimal(12, 2)
+  grandTotal        Decimal         @db.Decimal(12, 2)
+  customerSnapshot  Json
+  businessSnapshot  Json
+  paymentTerms      String?
+  deliveryTerms     String?
+  warrantyTerms     String?
+  notes             String?
+  decisionReason    String?
+  decisionAt        DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  items      QuotationItem[]
+  activities QuotationActivity[]
+
+  @@index([customerId, status])
+  @@index([enquiryId])
+  @@index([assignedToId, status])
+}
+
+model QuotationItem {
+  id             String  @id @default(cuid())
+  quotationId    String
+  productId      String?
+  sku            String?
+  nameEn         String
+  model          String?
+  description    String?
+  quantity       Decimal @db.Decimal(10, 2)
+  unit           String  @default("nos")
+  unitPrice      Decimal @db.Decimal(12, 2)
+  discountAmount Decimal @default(0) @db.Decimal(12, 2)
+  hsnCode        String?
+  gstRate        Decimal @default(0) @db.Decimal(5, 2)
+  taxableAmount  Decimal @db.Decimal(12, 2)
+  taxAmount      Decimal @db.Decimal(12, 2)
+  lineTotal      Decimal @db.Decimal(12, 2)
+  sortOrder      Int     @default(0)
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId, sortOrder])
+}
+
+model QuotationActivity {
+  id          String           @id @default(cuid())
+  quotationId String
+  actorId     String?
+  action      String
+  fromStatus  QuotationStatus?
+  toStatus    QuotationStatus?
+  note        String?
+  createdAt   DateTime         @default(now())
+
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@index([quotationId, createdAt])
+}
+
+enum CommunicationChannel {
+  PHONE
+  WHATSAPP
+  EMAIL
+  MEETING
+  NOTE
+  OTHER
+}
+
+enum CommunicationDirection {
+  INCOMING
+  OUTGOING
+  INTERNAL
+}
+
+enum CommunicationStatus {
+  DRAFT
+  MANUALLY_SENT
+  LOGGED
+  PROVIDER_CONFIRMED
+}
+
+model CommunicationTemplate {
+  id          String               @id @default(cuid())
+  name        String
+  category    String
+  channel     CommunicationChannel
+  subjectEn   String?
+  bodyEn      String
+  subjectGu   String?
+  bodyGu      String
+  active      Boolean              @default(true)
+  createdById String?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  records CommunicationRecord[]
+}
+
+model CommunicationRecord {
+  id              String                 @id @default(cuid())
+  customerId      String
+  enquiryId       String?
+  quotationId     String?
+  followUpId      String?
+  templateId      String?
+  channel         CommunicationChannel
+  direction       CommunicationDirection @default(OUTGOING)
+  status          CommunicationStatus    @default(LOGGED)
+  subject         String?
+  body            String
+  outcome         String?
+  durationMinutes Int?
+  confirmedAt     DateTime?
+  actorId         String?
+  createdAt       DateTime               @default(now())
+
+  customer Customer               @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  template CommunicationTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  actor    User?                  @relation("CommunicationActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([customerId, createdAt])
+  @@index([channel, status])
+}
+
+model CustomerEquipment {
+  id                String    @id @default(cuid())
+  customerId        String
+  productId         String?
+  equipmentName     String
+  category          String
+  brandModel        String?
+  serialNumber      String?
+  capacitySpec      String?
+  purchasedFromUday Boolean   @default(true)
+  purchaseDate      DateTime?
+  warrantyNotes     String?
+  condition         String?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+}
+
+enum SaleStatus {
+  CONFIRMED
+  PARTIALLY_PAID
+  PAID
+  CANCELLED
+}
+
+model Sale {
+  id                 String     @id @default(cuid())
+  reference          String     @unique
+  customerId         String
+  enquiryId          String?
+  quotationId        String?    @unique
+  externalInvoice    String?
+  saleDate           DateTime   @default(now())
+  channel            String     @default("RETAIL")
+  source             String     @default("offline")
+  status             SaleStatus @default(CONFIRMED)
+  subtotal           Decimal    @db.Decimal(12, 2)
+  discountTotal      Decimal    @default(0) @db.Decimal(12, 2)
+  taxTotal           Decimal    @default(0) @db.Decimal(12, 2)
+  freightCharges     Decimal    @default(0) @db.Decimal(12, 2)
+  grandTotal         Decimal    @db.Decimal(12, 2)
+  paidTotal          Decimal    @default(0) @db.Decimal(12, 2)
+  cancellationReason String?
+  assignedToId       String?
+  createdById        String?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  customer   Customer       @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items      SaleItem[]
+  payments   SalePayment[]
+  activities SaleActivity[]
+
+  @@index([customerId, saleDate])
+  @@index([status, saleDate])
+}
+
+model SaleItem {
+  id             String   @id @default(cuid())
+  saleId         String
+  productId      String?
+  nameEn         String
+  quantity       Decimal  @db.Decimal(10, 2)
+  unitPrice      Decimal  @db.Decimal(12, 2)
+  purchaseCost   Decimal? @db.Decimal(12, 2)
+  discountAmount Decimal  @default(0) @db.Decimal(12, 2)
+  gstRate        Decimal  @default(0) @db.Decimal(5, 2)
+  lineTotal      Decimal  @db.Decimal(12, 2)
+
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Cascade)
+}
+
+model SalePayment {
+  id        String   @id @default(cuid())
+  saleId    String
+  amount    Decimal  @db.Decimal(12, 2)
+  method    String   @default("CASH")
+  reference String?
+  paidAt    DateTime @default(now())
+  notes     String?
+  actorId   String?
+  createdAt DateTime @default(now())
+
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Cascade)
+}
+
+model SaleActivity {
+  id        String   @id @default(cuid())
+  saleId    String
+  actorId   String?
+  action    String
+  note      String?
+  createdAt DateTime @default(now())
+
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Cascade)
 }
