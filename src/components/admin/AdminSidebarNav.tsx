@@ -3,12 +3,39 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  CalendarClock,
+  FileText,
+  Inbox,
+  Kanban,
+  LayoutDashboard,
+  Package,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Star,
+  UserCog,
+  Users,
+} from "lucide-react";
 import { broadcastAdminSignOut } from "./AdminCrossTabSync";
 
 interface NavItem {
   href: string;
   label: string;
 }
+
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  "/admin": LayoutDashboard,
+  "/admin/pipeline": Kanban,
+  "/admin/enquiries": Inbox,
+  "/admin/quotations": FileText,
+  "/admin/follow-ups": CalendarClock,
+  "/admin/customers": Users,
+  "/admin/products": Package,
+  "/admin/settings": Settings,
+  "/admin/reviews": Star,
+  "/admin/users": UserCog,
+};
 
 export function AdminSidebarNav({
   actorName,
@@ -22,20 +49,40 @@ export function AdminSidebarNav({
   signOutSlot: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const pathname = usePathname();
 
   return (
-    <aside className="w-full lg:w-64 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-[#153548] text-white p-4 lg:p-5 flex flex-col justify-between shrink-0">
+    <aside
+      className={`w-full ${
+        collapsed ? "lg:w-16" : "lg:w-64"
+      } lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto bg-[#153548] text-white p-4 flex flex-col justify-between shrink-0 transition-all duration-200`}
+    >
       <div>
-        <div className="flex items-center justify-between pb-3 lg:pb-4 border-b border-white/15">
-          <div>
-            <h2 className="text-lg font-bold text-white">Uday Admin</h2>
-            <p className="text-xs text-[#DCE4E2] mt-0.5">
-              {actorName} ({actorRole})
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-2 pb-3 lg:pb-4 border-b border-white/15">
+          {!collapsed && (
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold text-white truncate">Uday Admin</h2>
+              <p className="text-xs text-[#DCE4E2] mt-0.5 truncate">
+                {actorName} ({actorRole})
+              </p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setCollapsed((v) => !v)}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="hidden lg:inline-flex items-center justify-center p-1.5 rounded-lg border border-white/20 text-white hover:bg-white/10 shrink-0 mx-auto"
+          >
+            {collapsed ? (
+              <PanelLeftOpen className="w-4 h-4" />
+            ) : (
+              <PanelLeftClose className="w-4 h-4" />
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -55,16 +102,21 @@ export function AdminSidebarNav({
               item.href === "/admin"
                 ? pathname === "/admin"
                 : pathname.startsWith(item.href);
+            const Icon = ICON_MAP[item.href] ?? FileText;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                title={item.label}
                 onClick={() => setOpen(false)}
-                className={`block px-3 py-2 rounded-lg transition-colors ${
+                className={`flex items-center ${
+                  collapsed ? "justify-center px-2" : "gap-2.5 px-3"
+                } py-2 rounded-lg transition-colors ${
                   active ? "bg-white/15 font-semibold" : "hover:bg-white/10"
                 }`}
               >
-                {item.label}
+                <Icon className="w-4 h-4 shrink-0" />
+                {!collapsed && <span className="truncate">{item.label}</span>}
               </Link>
             );
           })}
@@ -78,7 +130,9 @@ export function AdminSidebarNav({
             setConfirmSignOut(true);
           }
         }}
-        className={`${open ? "block" : "hidden"} lg:block mt-4 pt-4 border-t border-white/15`}
+        className={`${open ? "block" : "hidden"} ${
+          collapsed ? "lg:hidden" : "lg:block"
+        } mt-4 pt-4 border-t border-white/15`}
       >
         {signOutSlot}
       </div>

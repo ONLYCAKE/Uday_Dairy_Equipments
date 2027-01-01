@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Phone, MessageSquare } from "lucide-react";
@@ -94,6 +95,15 @@ export default async function ProductDetailPage({
           }),
         }}
       />
+      <div className="mb-3">
+        <Link
+          href="/products"
+          className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#DBE2E5] bg-white text-xs font-semibold text-[#143449] hover:bg-[#F5F7F5] transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Products
+        </Link>
+      </div>
       <nav aria-label="Breadcrumb" className="text-xs text-[#52646C]">
         <Link href="/" className="hover:underline">Home</Link> /{" "}
         <Link href="/products" className="hover:underline">Products</Link> /{" "}

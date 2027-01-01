@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProductGridClient } from "@/components/products/ProductGridClient";
 import Image from "next/image";
 import {
   getPublishedCategories,
@@ -151,64 +152,25 @@ export default async function ProductsPage({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {result.items.map((product) => {
-            const thumb = product.media[0];
-            return (
-              <div
-                key={product.id}
-                className="bg-white border border-[#DCE4E2] rounded-xl overflow-hidden flex flex-col"
-              >
-                <div className="relative aspect-[4/3] bg-[#F6F7F4] border-b border-[#DCE4E2]">
-                  {thumb ? (
-                    <Image
-                      src={thumb.url}
-                      alt={thumb.altEn}
-                      fill
-                      className="object-contain p-3"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs text-[#52646C] px-4 text-center">
-                      Photo awaiting verification
-                    </div>
-                  )}
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-xs font-medium text-[#16745B]">
-                      {product.category.nameEn}
-                    </span>
-                    <h2 className="text-lg font-bold text-[#153548] mt-1">
-                      {product.nameEn}
-                    </h2>
-                    {product.capacityValue && product.capacityUnit && (
-                      <p className="text-xs text-[#52646C] mt-1">
-                        Capacity: {product.capacityValue} {product.capacityUnit}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-5 flex gap-2">
-                    <Link
-                      href={`/products/${product.category.slug}/${product.slug}`}
-                      className="flex-1 h-11 rounded-lg border border-[#153548] text-[#153548] hover:bg-[#F6F7F4] text-sm font-semibold inline-flex items-center justify-center"
-                    >
-                      View Details
-                    </Link>
-                    <Link
-                      href={`/products/${product.category.slug}/${product.slug}#enquire`}
-                      className="flex-1 h-11 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center justify-center"
-                    >
-                      Enquire
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <ProductGridClient
+          locale="en"
+          products={result.items.map((p) => ({
+            id: p.id,
+            slug: p.slug,
+            sku: null,
+            nameEn: p.nameEn,
+            nameGu: p.nameGu,
+            model: p.model,
+            shortDescEn: p.summaryEn,
+            shortDescGu: p.summaryGu,
+            category: {
+              slug: p.category.slug,
+              nameEn: p.category.nameEn,
+              nameGu: p.category.nameGu,
+            },
+            imageUrl: p.media[0]?.url ?? null,
+          }))}
+        />
       )}
       {/* Pagination */}
       {result.meta.totalPages > 1 && (
