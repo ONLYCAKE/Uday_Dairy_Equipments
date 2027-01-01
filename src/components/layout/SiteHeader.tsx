@@ -80,7 +80,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
             className="rounded-md object-contain bg-white border border-[#DCE4E2]"
             priority
           />
-          <span className="font-bold text-base sm:text-lg text-[#153548] leading-tight">
+          <span className="font-bold text-sm sm:text-lg text-[#153548] leading-tight whitespace-nowrap">
             Uday Dairy Equipments
           </span>
         </Link>
@@ -132,7 +132,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
           </div>
           <Link
             href={`${prefix}/contact#enquiry-form`}
-            className="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-[15px] font-semibold transition-colors"
+            className="inline-flex items-center justify-center h-10 px-5 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-[15px] font-semibold transition-colors"
           >
             {locale === "gu" ? "પૂછપરછ કરો" : "Enquire"}
           </Link>
@@ -165,7 +165,7 @@ export function SiteHeader({ phonePrimary, phoneSecondary, locale = "en" }: Site
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#DCE4E2] text-[#153548]"
+            className="inline-flex items-center justify-center w-11 h-10 rounded-lg border border-[#DCE4E2] text-[#153548]"
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

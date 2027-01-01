@@ -38,7 +38,7 @@ export function FeaturedProductCarousel({
           type="button"
           onClick={() => scrollByCard(-1)}
           aria-label={isGu ? "પાછલું ઉત્પાદન" : "Previous products"}
-          className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] transition-colors"
+          className="hidden sm:inline-flex items-center justify-center w-9 h-10 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -46,7 +46,7 @@ export function FeaturedProductCarousel({
           type="button"
           onClick={() => scrollByCard(1)}
           aria-label={isGu ? "આગળનું ઉત્પાદન" : "Next products"}
-          className="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] transition-colors"
+          className="hidden sm:inline-flex items-center justify-center w-9 h-10 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -105,14 +105,14 @@ export function FeaturedProductCarousel({
                 <Link
                   href={detailHref}
                   prefetch={false}
-                  className="flex-1 h-9 px-3 rounded-lg border border-[#143449] text-[#143449] text-xs font-semibold inline-flex items-center justify-center hover:bg-[#143449] hover:text-white transition-colors"
+                  className="flex-1 h-10 px-3 rounded-lg border border-[#143449] text-[#143449] text-xs font-semibold inline-flex items-center justify-center hover:bg-[#143449] hover:text-white transition-colors"
                 >
                   {isGu ? "વિગતો જુઓ" : "View Details"}
                 </Link>
                 <Link
                   href={quoteHref}
                   prefetch={false}
-                  className="flex-1 h-9 px-3 rounded-lg bg-[#16745C] text-white text-xs font-semibold inline-flex items-center justify-center hover:bg-[#115E49] transition-colors"
+                  className="flex-1 h-10 px-3 rounded-lg bg-[#16745C] text-white text-xs font-semibold inline-flex items-center justify-center hover:bg-[#115E49] transition-colors"
                 >
                   {isGu ? "પૂછપરછ કરો" : "Enquire"}
                 </Link>

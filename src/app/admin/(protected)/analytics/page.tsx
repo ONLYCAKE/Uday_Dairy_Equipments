@@ -68,13 +68,13 @@ export default async function AdminAnalyticsPage({
           <a
             href={`/api/v1/admin/analytics/export?report=sales&range=${range}`}
             download
-            className="h-9 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center"
+            className="h-10 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center"
           >
             Export Sales CSV
           </a>
           <Link
             href="/admin/sales"
-            className="h-9 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center"
+            className="h-10 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center"
           >
             Sales Register
           </Link>

@@ -51,7 +51,49 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Sett
         </div>
       )}
 
-      <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+      <div className="md:hidden space-y-3">
+        {rows.map((s, idx) => (
+          <div key={s.key} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs font-semibold text-[#153548]">{s.key}</span>
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#52646C]">
+                <input
+                  type="checkbox"
+                  checked={s.verified}
+                  onChange={(e) => {
+                    const next = [...rows];
+                    next[idx] = { ...s, verified: e.target.checked };
+                    setRows(next);
+                  }}
+                  aria-label={`Verify ${s.key}`}
+                  className="w-4 h-4 accent-[#16745B]"
+                />
+                Verified
+              </label>
+            </div>
+            <input
+              type="text"
+              value={s.value}
+              onChange={(e) => {
+                const next = [...rows];
+                next[idx] = { ...s, value: e.target.value };
+                setRows(next);
+              }}
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
+            />
+            <button
+              type="button"
+              disabled={savingKey === s.key}
+              onClick={() => handleSave(s)}
+              className="w-full h-10 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold"
+            >
+              {savingKey === s.key ? "Saving..." : "Save"}
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
             <tr>
@@ -74,7 +116,7 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Sett
                       next[idx] = { ...s, value: e.target.value };
                       setRows(next);
                     }}
-                    className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+                    className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
                   />
                 </td>
                 <td className="px-4 py-3">
@@ -95,7 +137,7 @@ export function AdminSettingsClient({ initialSettings }: { initialSettings: Sett
                     type="button"
                     disabled={savingKey === s.key}
                     onClick={() => handleSave(s)}
-                    className="h-9 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold"
+                    className="h-10 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold"
                   >
                     {savingKey === s.key ? "Saving..." : "Save"}
                   </button>

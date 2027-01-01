@@ -10,13 +10,13 @@ export default function NotFound() {
       <div className="mt-6 flex gap-3">
         <Link
           href="/products"
-          className="h-11 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center"
+          className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center"
         >
           Browse Products
         </Link>
         <Link
           href="/"
-          className="h-11 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
+          className="h-10 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
         >
           Go Home
         </Link>

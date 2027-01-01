@@ -213,7 +213,7 @@ export function EnquiryForm({
             <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href={`tel:${phonePrimary.replace(/\s+/g, "")}`}
-                className="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 Call {phonePrimary}
@@ -229,7 +229,7 @@ export function EnquiryForm({
                       ? crypto.randomUUID()
                       : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
                 }}
-                className="h-11 px-4 rounded-lg text-sm font-medium text-[#16745B] hover:underline"
+                className="h-10 px-4 rounded-lg text-sm font-medium text-[#16745B] hover:underline"
               >
                 Submit another enquiry
               </button>
@@ -295,7 +295,7 @@ export function EnquiryForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.name && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.name[0]}</p>
@@ -313,7 +313,7 @@ export function EnquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 9XXXXXXXXX"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.phone && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.phone[0]}</p>
@@ -336,7 +336,7 @@ export function EnquiryForm({
               setStateName(firstState);
               setDistrict(GEO_DATA[nextCountry][firstState][0]);
             }}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {Object.keys(GEO_DATA).map((c) => (
               <option key={c} value={c}>{c}</option>
@@ -356,7 +356,7 @@ export function EnquiryForm({
               setStateName(nextState);
               setDistrict(GEO_DATA[country][nextState][0]);
             }}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {Object.keys(GEO_DATA[country] || {}).map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -372,7 +372,7 @@ export function EnquiryForm({
             id="enq-district"
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             {(GEO_DATA[country]?.[stateName] || ["Other"]).map((city) => (
               <option key={city} value={city}>{city}</option>
@@ -503,7 +503,7 @@ export function EnquiryForm({
             onChange={(e) =>
               setPreferredChannel(e.target.value as "phone" | "whatsapp" | "email")
             }
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             <option value="phone">{isGu ? "ફોન કૉલ" : "Phone Call"}</option>
             <option value="whatsapp">{isGu ? "વોટ્સએપ" : "WhatsApp"}</option>
@@ -529,7 +529,7 @@ export function EnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
           {fieldErrors.email && (
             <p className="mt-1 text-xs text-[#A82D35]">{fieldErrors.email[0]}</p>
@@ -545,7 +545,7 @@ export function EnquiryForm({
             id="enq-ctype"
             value={customerType}
             onChange={(e) => setCustomerType(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           >
             <option value="">Select (optional)</option>
             <option value="Dairy Farmer">Dairy Farmer</option>
@@ -566,7 +566,7 @@ export function EnquiryForm({
             type="text"
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
           />
         </div>
       )}
@@ -583,7 +583,7 @@ export function EnquiryForm({
               value={machineType}
               onChange={(e) => setMachineType(e.target.value)}
               placeholder="e.g. Cream Separator, Milk Analyser"
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
             />
           </div>
           <div>
@@ -595,7 +595,7 @@ export function EnquiryForm({
               type="text"
               value={brandModel}
               onChange={(e) => setBrandModel(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm"
             />
           </div>
         </div>
@@ -662,7 +662,7 @@ export function EnquiryForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto min-w-[200px] h-12 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] disabled:opacity-60 text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
+        className="w-full sm:w-auto min-w-[200px] h-10 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] disabled:opacity-60 text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors"
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
         {submitting ? "Submitting..." : submitLabel}

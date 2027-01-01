@@ -22,28 +22,28 @@ export function AdminPagination({
       </span>
       <div className="flex gap-2">
         {page <= 1 ? (
-          <span className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 opacity-40">
+          <span className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 opacity-40">
             <ChevronLeft className="w-4 h-4" />
             Prev
           </span>
         ) : (
           <Link
             href={`${basePath}?page=${prevPage}`}
-            className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 hover:bg-[#F6F7F4]"
+            className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 hover:bg-[#F6F7F4]"
           >
             <ChevronLeft className="w-4 h-4" />
             Prev
           </Link>
         )}
         {page >= totalPages ? (
-          <span className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 opacity-40">
+          <span className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 opacity-40">
             Next
             <ChevronRight className="w-4 h-4" />
           </span>
         ) : (
           <Link
             href={`${basePath}?page=${nextPage}`}
-            className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 hover:bg-[#F6F7F4]"
+            className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 hover:bg-[#F6F7F4]"
           >
             Next
             <ChevronRight className="w-4 h-4" />

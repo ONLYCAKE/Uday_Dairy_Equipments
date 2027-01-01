@@ -1,16 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
+import { broadcastAdminSignIn } from "@/components/admin/AdminCrossTabSync";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    let ch: BroadcastChannel | null = null;
+    function handleSignIn() {
+      router.replace("/admin");
+      router.refresh();
+    }
+    if (typeof BroadcastChannel !== "undefined") {
+      ch = new BroadcastChannel("uday_admin_sync");
+      ch.onmessage = (e) => {
+        if (e.data?.type === "SIGN_IN") handleSignIn();
+      };
+    }
+    function onStorage(e: StorageEvent) {
+      if (e.key === "uday_admin_signin") handleSignIn();
+    }
+    window.addEventListener("storage", onStorage);
+    return () => {
+      ch?.close();
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [router]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -29,6 +53,7 @@ export default function AdminLoginPage() {
         return;
       }
 
+      broadcastAdminSignIn();
       router.push("/admin");
       router.refresh();
     } catch {
@@ -39,8 +64,8 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F6F7F4] px-4">
-      <div className="w-full max-w-md bg-white border border-[#DCE4E2] rounded-xl p-8 shadow-sm">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#143449] via-[#1b4661] to-[#16745C] px-4">
+      <div className="w-full max-w-md bg-white/95 backdrop-blur-sm border border-[#DCE4E2] rounded-2xl p-8 shadow-xl">
         <h1 className="text-2xl font-bold text-[#153548]">Admin Sign In</h1>
         <p className="text-sm text-[#52646C] mt-1">
           Uday Dairy Equipments — Private Management Portal
@@ -67,7 +92,7 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] text-base"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
 
@@ -75,20 +100,30 @@ export default function AdminLoginPage() {
             <label htmlFor="admin-pass" className="block text-sm font-medium text-[#172B36] mb-1">
               Password
             </label>
-            <input
-              id="admin-pass"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] text-base"
-            />
+            <div className="relative">
+              <input
+                id="admin-pass"
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full h-10 pl-3 pr-10 rounded-lg border border-[#788C91] text-sm"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#52646C] hover:text-[#153548]"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-12 rounded-lg bg-[#153548] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center justify-center gap-2"
+            className="w-full h-10 rounded-lg bg-[#153548] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             {loading ? "Signing in..." : "Sign In"}

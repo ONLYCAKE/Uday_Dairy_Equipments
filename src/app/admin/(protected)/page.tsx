@@ -74,7 +74,7 @@ export default async function AdminDashboardPage() {
         </div>
         <Link
           href="/admin/enquiries"
-          className="h-11 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center"
+          className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center"
         >
           Manage Enquiries
         </Link>

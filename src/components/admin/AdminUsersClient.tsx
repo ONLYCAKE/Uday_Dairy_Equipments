@@ -75,7 +75,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
         <button
           type="button"
           onClick={() => setShowCreate((v) => !v)}
-          className="h-9 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
+          className="h-10 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           Add Staff / User
@@ -101,7 +101,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Full Name *"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <input
               type="email"
@@ -109,7 +109,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Email *"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <input
               type="password"
@@ -118,12 +118,12 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
               placeholder="Password (min 10 chars) *"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as "STAFF" | "OWNER")}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
             >
               <option value="STAFF">STAFF</option>
               <option value="OWNER">OWNER</option>
@@ -133,7 +133,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
             <button
               type="submit"
               disabled={saving}
-              className="h-9 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               Create User
@@ -141,7 +141,7 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="h-9 px-4 rounded-lg border border-[#DCE4E2] text-sm"
+              className="h-10 px-4 rounded-lg border border-[#DCE4E2] text-sm"
             >
               Cancel
             </button>
@@ -149,7 +149,37 @@ export function AdminUsersClient({ initialUsers }: { initialUsers: UserRow[] }) 
         </form>
       )}
 
-      <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+      <div className="md:hidden space-y-3">
+        {initialUsers.map((u) => (
+          <div key={u.id} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-sm text-[#172B36]">{u.name}</span>
+              <span
+                className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                  u.active
+                    ? "bg-[#166B51]/15 text-[#166B51]"
+                    : "bg-[#A82D35]/15 text-[#A82D35]"
+                }`}
+              >
+                {u.active ? "Active" : "Disabled"}
+              </span>
+            </div>
+            <p className="text-xs text-[#52646C] truncate">{u.email}</p>
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#153548]">{u.role}</span>
+              <button
+                type="button"
+                onClick={() => toggleActive(u)}
+                className="font-semibold text-[#16745B] hover:underline"
+              >
+                {u.active ? "Disable" : "Activate"}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
             <tr>

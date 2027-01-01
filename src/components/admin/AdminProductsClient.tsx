@@ -97,7 +97,7 @@ export function AdminProductsClient({
         <button
           type="button"
           onClick={() => setShowCreate((v) => !v)}
-          className="h-9 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
+          className="h-10 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           New Draft Product
@@ -118,19 +118,19 @@ export function AdminProductsClient({
               placeholder="Product Name *"
               value={nameEn}
               onChange={(e) => setNameEn(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <input
               type="text"
               placeholder="URL Slug (auto if blank)"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
             >
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -143,14 +143,14 @@ export function AdminProductsClient({
               placeholder="Model (optional)"
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              className="h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
           <div className="flex gap-2">
             <button
               type="submit"
               disabled={creating}
-              className="h-9 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
+              className="h-10 px-4 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
             >
               {creating && <Loader2 className="w-4 h-4 animate-spin" />}
               Create Draft
@@ -158,7 +158,7 @@ export function AdminProductsClient({
             <button
               type="button"
               onClick={() => setShowCreate(false)}
-              className="h-9 px-4 rounded-lg border border-[#DCE4E2] text-sm"
+              className="h-10 px-4 rounded-lg border border-[#DCE4E2] text-sm"
             >
               Cancel
             </button>
@@ -174,13 +174,13 @@ export function AdminProductsClient({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by name or SKU..."
-            className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#788C91] bg-white text-sm"
+            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#788C91] bg-white text-sm"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white text-sm"
+          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white text-sm"
         >
           <option value="">All Statuses</option>
           <option value="DRAFT">DRAFT</option>
@@ -189,7 +189,40 @@ export function AdminProductsClient({
         </select>
       </div>
 
-      <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+      <div className="md:hidden space-y-3">
+        {filtered.map((p) => (
+          <div key={p.id} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="font-semibold text-sm text-[#172B36]">{p.nameEn}</p>
+                <p className="font-mono text-xs text-[#52646C]">{p.sku || "-"}</p>
+              </div>
+              <span
+                className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0 ${
+                  p.publicationStatus === "PUBLISHED"
+                    ? "bg-[#166B51]/15 text-[#166B51]"
+                    : p.publicationStatus === "ARCHIVED"
+                    ? "bg-[#A82D35]/15 text-[#A82D35]"
+                    : "bg-[#C5A063]/20 text-[#153548]"
+                }`}
+              >
+                {p.publicationStatus}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[#52646C]">{p.category.nameEn}</span>
+              <Link
+                href={`/admin/products/${p.id}`}
+                className="text-[#16745B] font-semibold hover:underline"
+              >
+                Edit &amp; Review
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
             <tr>

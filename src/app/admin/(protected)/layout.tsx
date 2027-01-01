@@ -3,6 +3,7 @@ import { getVerifiedActor } from "@/server/auth/guards";
 import { signOut } from "@/auth";
 import type { Metadata } from "next";
 import { AdminSidebarNav } from "@/components/admin/AdminSidebarNav";
+import { AdminCrossTabSync } from "@/components/admin/AdminCrossTabSync";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -53,6 +54,7 @@ export default async function AdminProtectedLayout({
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#F6F7F4]">
+      <AdminCrossTabSync />
       <AdminSidebarNav
         actorName={actor.name}
         actorRole={actor.role}

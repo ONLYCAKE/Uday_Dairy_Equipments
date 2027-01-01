@@ -70,7 +70,7 @@ export default function AboutPage() {
         </div>
         <Link
           href="/contact#enquiry-form"
-          className="h-12 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center"
+          className="h-10 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center"
         >
           Contact Team
         </Link>

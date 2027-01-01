@@ -166,13 +166,13 @@ export function AdminPipelineClient({ initialLeads }: { initialLeads: PipelineLe
               <button
                 type="button"
                 onClick={() => setLostModal(null)}
-                className="h-9 px-4 rounded-lg border border-[#DCE4E2] text-sm font-medium text-[#153548]"
+                className="h-10 px-4 rounded-lg border border-[#DCE4E2] text-sm font-medium text-[#153548]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="h-9 px-4 rounded-lg bg-[#A82D35] text-white text-sm font-semibold"
+                className="h-10 px-4 rounded-lg bg-[#A82D35] text-white text-sm font-semibold"
               >
                 Confirm LOST
               </button>

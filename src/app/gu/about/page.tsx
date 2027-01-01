@@ -66,7 +66,7 @@ export default function GujaratiAboutPage() {
         </div>
         <Link
           href="/gu/contact#enquiry-form"
-          className="h-12 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center"
+          className="h-10 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center"
         >
           ટીમનો સંપર્ક કરો
         </Link>

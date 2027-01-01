@@ -54,7 +54,7 @@ export function PaginatedProductSelect({
           setOpen((v) => !v);
           setVisibleCount(5);
         }}
-        className="w-full h-9 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm flex items-center justify-between gap-2 text-left"
+        className="w-full h-10 px-2.5 rounded-lg border border-[#788C91] bg-white text-[#172B36] text-sm flex items-center justify-between gap-2 text-left"
       >
         <span className="truncate">
           {selected

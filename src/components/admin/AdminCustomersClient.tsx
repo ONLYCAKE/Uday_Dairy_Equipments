@@ -86,7 +86,7 @@ export function AdminCustomersClient({
             setEditingCustomer(null);
             setModalOpen(true);
           }}
-          className="h-9 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
+          className="h-10 px-4 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-[#125d49]"
         >
           <Plus className="w-4 h-4" />
           Add Customer
@@ -105,7 +105,7 @@ export function AdminCustomersClient({
               setQ(e.target.value);
             }}
             placeholder="Search name, business, phone, email, city..."
-            className="w-full h-9 pl-9 pr-3 rounded-lg border border-[#788C91]"
+            className="w-full h-10 pl-9 pr-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -116,7 +116,7 @@ export function AdminCustomersClient({
             setPage(1);
             setBuyerType(e.target.value);
           }}
-          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
         >
           <option value="">All Types</option>
           <option value="Dairy Farmer">Dairy Farmer</option>
@@ -133,7 +133,7 @@ export function AdminCustomersClient({
             setPage(1);
             setLeadSource(e.target.value);
           }}
-          className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+          className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
         >
           <option value="">All Sources</option>
           <option value="website">Website</option>
@@ -152,7 +152,7 @@ export function AdminCustomersClient({
               setPage(1);
               setAssignedToId(e.target.value);
             }}
-            className="h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="h-10 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             <option value="">All Staff</option>
             {staffUsers.map((u) => (
@@ -170,7 +170,7 @@ export function AdminCustomersClient({
               setDistrict(e.target.value);
             }}
             placeholder="Filter district..."
-            className="h-9 px-3 rounded-lg border border-[#788C91]"
+            className="h-10 px-3 rounded-lg border border-[#788C91]"
           />
         )}
       </div>
@@ -332,7 +332,7 @@ export function AdminCustomersClient({
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 disabled:opacity-40"
+              className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 disabled:opacity-40"
             >
               <ChevronLeft className="w-4 h-4" />
               Prev
@@ -341,7 +341,7 @@ export function AdminCustomersClient({
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 disabled:opacity-40"
+              className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white inline-flex items-center gap-1 disabled:opacity-40"
             >
               Next
               <ChevronRight className="w-4 h-4" />

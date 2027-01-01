@@ -127,7 +127,7 @@ export function AdminSaleDetailClient({
           type="button"
           disabled={busy}
           onClick={handleCancel}
-          className="h-9 px-3 rounded-lg border border-[#A82D35] text-[#A82D35] text-xs font-semibold"
+          className="h-10 px-3 rounded-lg border border-[#A82D35] text-[#A82D35] text-xs font-semibold"
         >
           Cancel Sale
         </button>
@@ -143,12 +143,12 @@ export function AdminSaleDetailClient({
             placeholder="Payment amount (INR)"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
           <select
             value={method}
             onChange={(e) => setMethod(e.target.value)}
-            className="h-9 px-3 rounded-lg border border-[#788C91] bg-white text-xs"
+            className="h-10 px-3 rounded-lg border border-[#788C91] bg-white text-xs"
           >
             <option value="UPI">UPI</option>
             <option value="CASH">Cash</option>
@@ -160,12 +160,12 @@ export function AdminSaleDetailClient({
             placeholder="Ref / UTR (optional)"
             value={reference}
             onChange={(e) => setReference(e.target.value)}
-            className="h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
           <button
             type="submit"
             disabled={busy}
-            className="h-9 px-4 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-10 px-4 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
           >
             {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             Record Payment

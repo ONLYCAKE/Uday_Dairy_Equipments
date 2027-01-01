@@ -168,7 +168,7 @@ export function AdminQuotationBuilder({
             required
             value={customerId}
             onChange={(e) => setCustomerId(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
           >
             {customers.map((c) => (
               <option key={c.id} value={c.id}>
@@ -182,7 +182,7 @@ export function AdminQuotationBuilder({
           <select
             value={taxMode}
             onChange={(e) => setTaxMode(e.target.value as "CGST_SGST" | "IGST" | "UNCONFIRMED")}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm bg-white"
           >
             <option value="CGST_SGST">CGST + SGST (Gujarat)</option>
             <option value="IGST">IGST (Inter-state)</option>
@@ -196,7 +196,7 @@ export function AdminQuotationBuilder({
             min={0}
             value={freightCharges}
             onChange={(e) => setFreightCharges(Number(e.target.value) || 0)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
           />
         </div>
       </div>
@@ -207,7 +207,7 @@ export function AdminQuotationBuilder({
           <button
             type="button"
             onClick={addRow}
-            className="h-9 px-3 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1"
+            className="h-10 px-3 rounded-lg border border-[#16745B] text-[#16745B] text-xs font-semibold inline-flex items-center gap-1"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Item
@@ -250,7 +250,7 @@ export function AdminQuotationBuilder({
                     placeholder="Custom item name"
                     value={row.nameEn}
                     onChange={(e) => updateRow(idx, { nameEn: e.target.value })}
-                    className="mt-1 w-full h-9 px-2 rounded border border-[#788C91] text-xs"
+                    className="mt-1 w-full h-10 px-2 rounded border border-[#788C91] text-xs"
                   />
                 )}
               </div>
@@ -302,7 +302,7 @@ export function AdminQuotationBuilder({
                   type="button"
                   onClick={() => removeRow(idx)}
                   aria-label="Remove item"
-                  className="h-9 w-10 rounded border border-[#DCE4E2] text-[#A82D35] inline-flex items-center justify-center"
+                  className="h-10 w-10 rounded border border-[#DCE4E2] text-[#A82D35] inline-flex items-center justify-center"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -324,7 +324,7 @@ export function AdminQuotationBuilder({
             value={paymentTerms}
             onChange={(e) => setPaymentTerms(e.target.value)}
             placeholder="e.g. 50% advance, balance before dispatch"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
         </div>
         <div>
@@ -334,7 +334,7 @@ export function AdminQuotationBuilder({
             value={deliveryTerms}
             onChange={(e) => setDeliveryTerms(e.target.value)}
             placeholder="e.g. Ex-Ahmedabad, 7-10 days"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
         </div>
         <div>
@@ -344,7 +344,7 @@ export function AdminQuotationBuilder({
             value={warrantyTerms}
             onChange={(e) => setWarrantyTerms(e.target.value)}
             placeholder="e.g. As per manufacturer terms"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
         </div>
       </div>
@@ -352,7 +352,7 @@ export function AdminQuotationBuilder({
       <button
         type="submit"
         disabled={saving}
-        className="h-9 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center gap-2"
+        className="h-10 px-6 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm inline-flex items-center gap-2"
       >
         {saving && <Loader2 className="w-4 h-4 animate-spin" />}
         {saving ? "Saving Draft..." : "Save Draft Quotation"}

@@ -57,7 +57,26 @@ export default async function AdminSalesPage({
           No confirmed sales recorded yet.
         </div>
       ) : (
-        <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+        <>
+          <div className="md:hidden space-y-3">
+            {sales.map((s) => (
+              <div key={s.id} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <Link href={`/admin/sales/${s.id}`} className="font-mono text-xs font-semibold text-[#16745B] hover:underline">
+                    {s.reference}
+                  </Link>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F6F7F4] text-[#153548]">{s.status}</span>
+                </div>
+                <div className="text-sm font-semibold text-[#153548]">{s.customer.name}</div>
+                <div className="grid grid-cols-2 gap-2 text-xs text-[#52646C]">
+                  <div><span className="font-medium text-[#153548]">Total:</span> &#8377;{Number(s.grandTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+                  <div><span className="font-medium text-[#16745B]">Received:</span> &#8377;{Number(s.paidTotal).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+                </div>
+                <div className="text-xs text-[#52646C]">Channel: {s.channel}</div>
+              </div>
+            ))}
+          </div>
+          <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
               <tr>
@@ -92,7 +111,8 @@ export default async function AdminSalesPage({
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
       <AdminPagination
         page={page}

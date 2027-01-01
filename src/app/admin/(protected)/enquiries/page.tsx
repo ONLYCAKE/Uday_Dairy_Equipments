@@ -80,7 +80,7 @@ export default async function AdminEnquiriesPage({
             <a
               href="/api/v1/admin/enquiries/export"
               download
-              className="h-11 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
+              className="h-10 px-5 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center"
             >
               Export CSV
             </a>
@@ -93,7 +93,29 @@ export default async function AdminEnquiriesPage({
           No enquiries recorded yet.
         </div>
       ) : (
-        <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+        <>
+          <div className="md:hidden space-y-3">
+            {enquiries.map((e) => (
+              <div key={e.id} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <a href={`/admin/enquiries/${e.id}`} className="font-mono text-xs text-[#16745B] font-semibold hover:underline">
+                    {e.reference}
+                  </a>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F6F7F4] text-[#153548]">{e.status}</span>
+                </div>
+                <div className="text-sm font-semibold text-[#153548]">{e.customerName}</div>
+                <div className="grid grid-cols-2 gap-2 text-xs text-[#52646C]">
+                  <div><span className="font-medium text-[#153548]">Type:</span> {e.type}</div>
+                  <div><span className="font-medium text-[#153548]">Phone:</span> {e.customerPhone}</div>
+                </div>
+                {e.product?.nameEn && (
+                  <p className="text-xs text-[#52646C]"><span className="font-medium text-[#153548]">Product:</span> {e.product.nameEn}</p>
+                )}
+                <p className="text-xs text-[#172B36] line-clamp-2">{e.serviceRequest?.issueText || e.requirement || "-"}</p>
+              </div>
+            ))}
+          </div>
+          <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
               <tr>
@@ -130,7 +152,8 @@ export default async function AdminEnquiriesPage({
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </>
       )}
       <AdminPagination
         page={page}

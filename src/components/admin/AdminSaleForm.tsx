@@ -76,7 +76,7 @@ export function AdminSaleForm({
           <select
             value={customerId}
             onChange={(e) => setCustomerId(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             {customers.map((c) => (
               <option key={c.id} value={c.id}>
@@ -91,7 +91,7 @@ export function AdminSaleForm({
           <select
             value={channel}
             onChange={(e) => setChannel(e.target.value as "RETAIL" | "WHOLESALE" | "SERVICE")}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             <option value="RETAIL">Retail</option>
             <option value="WHOLESALE">Wholesale</option>
@@ -104,7 +104,7 @@ export function AdminSaleForm({
           <select
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -121,7 +121,7 @@ export function AdminSaleForm({
             value={externalInvoice}
             onChange={(e) => setExternalInvoice(e.target.value)}
             placeholder="e.g. INV-2026-041"
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -132,7 +132,7 @@ export function AdminSaleForm({
             min={1}
             value={quantity}
             onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -143,7 +143,7 @@ export function AdminSaleForm({
             min={0}
             value={unitPrice}
             onChange={(e) => setUnitPrice(Number(e.target.value))}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -155,7 +155,7 @@ export function AdminSaleForm({
             max={28}
             value={gstRate}
             onChange={(e) => setGstRate(Number(e.target.value))}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
           />
         </div>
 
@@ -168,7 +168,7 @@ export function AdminSaleForm({
               value={purchaseCost}
               onChange={(e) => setPurchaseCost(e.target.value)}
               placeholder="Optional"
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
         )}
@@ -177,7 +177,7 @@ export function AdminSaleForm({
       <button
         type="submit"
         disabled={saving}
-        className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+        className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
       >
         {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
         Record Confirmed Sale

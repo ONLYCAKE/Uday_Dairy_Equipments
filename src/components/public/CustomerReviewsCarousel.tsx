@@ -106,7 +106,7 @@ export function CustomerReviewsCarousel({
               onClick={() => scrollToIndex(activeIndex - 1)}
               disabled={activeIndex <= 0}
               aria-label={isGu ? "પાછલી સમીક્ષા" : "Previous review"}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] disabled:opacity-40 transition-colors"
+              className="inline-flex items-center justify-center w-9 h-10 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] disabled:opacity-40 transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -115,7 +115,7 @@ export function CustomerReviewsCarousel({
               onClick={() => scrollToIndex(activeIndex + 1)}
               disabled={activeIndex >= writtenReviews.length - 1}
               aria-label={isGu ? "આગળની સમીક્ષા" : "Next review"}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] disabled:opacity-40 transition-colors"
+              className="inline-flex items-center justify-center w-9 h-10 rounded-full border border-[#DBE2E5] bg-white text-[#143449] hover:bg-[#F5F7F5] disabled:opacity-40 transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

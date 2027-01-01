@@ -64,7 +64,7 @@ export default async function GujaratiContactPage() {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 h-11 px-4 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold hover:bg-[#F6F7F4]"
+              className="inline-flex items-center gap-2 h-10 px-4 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold hover:bg-[#F6F7F4]"
             >
               Google Maps માં જુઓ
               <ExternalLink className="w-4 h-4" aria-hidden="true" />

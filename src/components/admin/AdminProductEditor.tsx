@@ -168,7 +168,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
           <Link
             href={`/products/${product.category.slug}/${product.slug}`}
             target="_blank"
-            className="h-9 px-4 rounded-lg border border-[#153548] text-sm font-semibold inline-flex items-center"
+            className="h-10 px-4 rounded-lg border border-[#153548] text-sm font-semibold inline-flex items-center"
           >
             View Public Page
           </Link>
@@ -204,7 +204,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
               required
               value={nameEn}
               onChange={(e) => setNameEn(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
           <div>
@@ -213,7 +213,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
               type="text"
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
             />
           </div>
         </div>
@@ -223,7 +223,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
             type="text"
             value={summaryEn}
             onChange={(e) => setSummaryEn(e.target.value)}
-            className="w-full h-9 px-3 rounded-lg border border-[#788C91] text-sm"
+            className="w-full h-10 px-3 rounded-lg border border-[#788C91] text-sm"
           />
         </div>
         <div>
@@ -238,7 +238,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
         <button
           type="submit"
           disabled={saving}
-          className="h-9 px-5 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
+          className="h-10 px-5 rounded-lg bg-[#153548] text-white text-sm font-semibold inline-flex items-center gap-2"
         >
           {saving && <Loader2 className="w-4 h-4 animate-spin" />}
           Save Draft
@@ -249,7 +249,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
       <div className="bg-white border border-[#DCE4E2] rounded-xl p-6 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-[#153548]">Product Media</h2>
-          <label className="h-9 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
+          <label className="h-10 px-4 rounded-lg border border-[#16745B] text-[#16745B] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer">
             <Upload className="w-4 h-4" />
             {uploading ? "Uploading..." : "Upload Image"}
             <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleUpload} className="hidden" />
@@ -318,7 +318,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
             type="button"
             disabled={publishing}
             onClick={handlePublish}
-            className="h-9 px-5 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
+            className="h-10 px-5 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white text-sm font-semibold inline-flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4" />
             {publishing ? "Publishing..." : "Publish Product"}
@@ -326,7 +326,7 @@ export function AdminProductEditor({ product }: { product: ProductDetail }) {
           <button
             type="button"
             onClick={handleArchive}
-            className="h-9 px-5 rounded-lg border border-[#A82D35] text-[#A82D35] text-sm font-semibold inline-flex items-center gap-2"
+            className="h-10 px-5 rounded-lg border border-[#A82D35] text-[#A82D35] text-sm font-semibold inline-flex items-center gap-2"
           >
             <Archive className="w-4 h-4" />
             Archive Product

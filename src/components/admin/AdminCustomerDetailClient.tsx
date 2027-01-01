@@ -193,26 +193,26 @@ export function AdminCustomerDetailClient({
             <button
               type="button"
               onClick={() => setEditOpen(true)}
-              className="h-9 px-3 rounded-lg border border-[#DCE4E2] bg-white text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-10 px-3 rounded-lg border border-[#DCE4E2] bg-white text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <Edit2 className="w-3.5 h-3.5" /> Edit Customer
             </button>
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className="h-9 px-3 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-10 px-3 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" /> Create Enquiry
             </button>
             <Link
               href={`/admin/quotations/new?customerId=${customer.id}`}
-              className="h-9 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-10 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <FileText className="w-3.5 h-3.5" /> Create Quotation
             </Link>
             <a
               href={`tel:${customer.normalizedPhone}`}
-              className="h-9 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-10 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <Phone className="w-3.5 h-3.5" /> Call
             </a>
@@ -220,14 +220,14 @@ export function AdminCustomerDetailClient({
               href={`https://wa.me/${customer.normalizedPhone.replace(/\D/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="h-9 px-3 rounded-lg bg-[#25D366] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+              className="h-10 px-3 rounded-lg bg-[#25D366] text-white text-xs font-semibold inline-flex items-center gap-1.5"
             >
               <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
             </a>
             {customer.email && (
               <a
                 href={`mailto:${customer.email}`}
-                className="h-9 px-3 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold inline-flex items-center gap-1.5"
+                className="h-10 px-3 rounded-lg border border-[#788C91] text-[#172B36] text-xs font-semibold inline-flex items-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5" /> Email
               </a>
@@ -379,18 +379,18 @@ export function AdminCustomerDetailClient({
               placeholder="Follow-up title..."
               value={followUpTitle}
               onChange={(e) => setFollowUpTitle(e.target.value)}
-              className="flex-1 min-w-[140px] h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+              className="flex-1 min-w-[140px] h-10 px-3 rounded-lg border border-[#788C91] text-xs"
             />
             <input
               type="date"
               value={followUpDue}
               onChange={(e) => setFollowUpDue(e.target.value)}
-              className="h-9 px-2 rounded-lg border border-[#788C91] text-xs"
+              className="h-10 px-2 rounded-lg border border-[#788C91] text-xs"
             />
             <button
               type="submit"
               disabled={scheduling}
-              className="h-9 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1"
+              className="h-10 px-3 rounded-lg bg-[#153548] text-white text-xs font-semibold inline-flex items-center gap-1"
             >
               <CalendarPlus className="w-3.5 h-3.5" /> Schedule
             </button>
@@ -453,7 +453,7 @@ export function AdminCustomerDetailClient({
               placeholder="Equipment name *"
               value={equipName}
               onChange={(e) => setEquipName(e.target.value)}
-              className="h-9 px-2.5 rounded border border-[#788C91]"
+              className="h-10 px-2.5 rounded border border-[#788C91]"
             />
             <input
               type="text"
@@ -461,19 +461,19 @@ export function AdminCustomerDetailClient({
               placeholder="Category *"
               value={equipCategory}
               onChange={(e) => setEquipCategory(e.target.value)}
-              className="h-9 px-2.5 rounded border border-[#788C91]"
+              className="h-10 px-2.5 rounded border border-[#788C91]"
             />
             <input
               type="text"
               placeholder="Brand / Model"
               value={equipBrand}
               onChange={(e) => setEquipBrand(e.target.value)}
-              className="h-9 px-2.5 rounded border border-[#788C91]"
+              className="h-10 px-2.5 rounded border border-[#788C91]"
             />
             <button
               type="submit"
               disabled={savingEquip}
-              className="h-9 px-3 rounded bg-[#16745B] text-white font-semibold"
+              className="h-10 px-3 rounded bg-[#16745B] text-white font-semibold"
             >
               {savingEquip ? "Saving..." : "Save Equipment"}
             </button>
@@ -516,7 +516,7 @@ export function AdminCustomerDetailClient({
                 e.target.value as "CALL_LOGGED" | "WHATSAPP_LOGGED" | "EMAIL_LOGGED"
               )
             }
-            className="h-9 px-3 rounded-lg border border-[#788C91] bg-white text-xs"
+            className="h-10 px-3 rounded-lg border border-[#788C91] bg-white text-xs"
           >
             <option value="CALL_LOGGED">Phone Call</option>
             <option value="WHATSAPP_LOGGED">WhatsApp</option>
@@ -527,12 +527,12 @@ export function AdminCustomerDetailClient({
             value={noteText}
             onChange={(e) => setNoteText(e.target.value)}
             placeholder="Log completed communication or internal note..."
-            className="flex-1 min-w-[200px] h-9 px-3 rounded-lg border border-[#788C91] text-xs"
+            className="flex-1 min-w-[200px] h-10 px-3 rounded-lg border border-[#788C91] text-xs"
           />
           <button
             type="submit"
             disabled={logging}
-            className="h-9 px-3 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1"
+            className="h-10 px-3 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-1"
           >
             {logging && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             Log Communication
@@ -541,7 +541,7 @@ export function AdminCustomerDetailClient({
             type="button"
             disabled={logging}
             onClick={(e) => handleLogActivity(e, "NOTE_ADDED")}
-            className="h-9 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold"
+            className="h-10 px-3 rounded-lg border border-[#153548] text-[#153548] text-xs font-semibold"
           >
             Add Note
           </button>

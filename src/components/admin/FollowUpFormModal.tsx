@@ -153,7 +153,7 @@ export function FollowUpFormModal({
                 value={customerId}
                 disabled={Boolean(initialData?.customerId)}
                 onChange={(e) => setCustomerId(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white disabled:bg-[#F6F7F4]"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white disabled:bg-[#F6F7F4]"
               >
                 {customers.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -175,7 +175,7 @@ export function FollowUpFormModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Confirm quotation delivery & pricing"
-              className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+              className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
             />
           </div>
 
@@ -190,7 +190,7 @@ export function FollowUpFormModal({
                 required
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
             <div>
@@ -203,7 +203,7 @@ export function FollowUpFormModal({
                 required
                 value={dueTime}
                 onChange={(e) => setDueTime(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91]"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91]"
               />
             </div>
           </div>
@@ -217,7 +217,7 @@ export function FollowUpFormModal({
                 id="fu-priority"
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="LOW">Low</option>
                 <option value="MEDIUM">Medium</option>
@@ -233,7 +233,7 @@ export function FollowUpFormModal({
                 id="fu-channel"
                 value={contactMethod}
                 onChange={(e) => setContactMethod(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="phone">Phone Call</option>
                 <option value="whatsapp">WhatsApp</option>
@@ -252,7 +252,7 @@ export function FollowUpFormModal({
                 id="fu-staff"
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full h-9 px-3 rounded-lg border border-[#788C91] bg-white"
+                className="w-full h-10 px-3 rounded-lg border border-[#788C91] bg-white"
               >
                 <option value="">Assign to me</option>
                 {staffUsers.map((u) => (
@@ -281,14 +281,14 @@ export function FollowUpFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-lg border border-[#788C91] text-xs font-semibold"
+              className="h-10 px-4 rounded-lg border border-[#788C91] text-xs font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-9 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
+              className="h-10 px-5 rounded-lg bg-[#16745B] text-white text-xs font-semibold inline-flex items-center gap-2 disabled:opacity-50"
             >
               {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {isEdit ? "Save Changes" : "Schedule Follow-up"}

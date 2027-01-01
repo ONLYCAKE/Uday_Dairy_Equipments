@@ -69,12 +69,12 @@ export default async function GujaratiProductsPage({
           type="search"
           defaultValue={q}
           placeholder={GU_DICT.products.searchPlaceholder}
-          className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] text-sm"
+          className="w-full h-10 px-3.5 rounded-lg border border-[#788C91] text-sm"
         />
         <select
           name="category"
           defaultValue={category}
-          className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] text-sm bg-white"
+          className="w-full h-10 px-3.5 rounded-lg border border-[#788C91] text-sm bg-white"
         >
           <option value="">{GU_DICT.products.allCategories}</option>
           {categories.map((c) => (
@@ -86,7 +86,7 @@ export default async function GujaratiProductsPage({
         <select
           name="sort"
           defaultValue={sort}
-          className="w-full h-12 px-3.5 rounded-lg border border-[#788C91] text-sm bg-white"
+          className="w-full h-10 px-3.5 rounded-lg border border-[#788C91] text-sm bg-white"
         >
           <option value="newest">નવીનતમ</option>
           <option value="name_asc">નામ (A–Z)</option>
@@ -95,14 +95,14 @@ export default async function GujaratiProductsPage({
         <div className="flex gap-2">
           <button
             type="submit"
-            className="flex-1 h-12 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm"
+            className="flex-1 h-10 px-4 rounded-lg bg-[#16745B] hover:bg-[#115E49] text-white font-semibold text-sm"
           >
             {GU_DICT.products.apply}
           </button>
           {(q || category) && (
             <Link
               href="/gu/products"
-              className="h-12 px-4 rounded-lg border border-[#DCE4E2] text-[#153548] font-medium text-sm inline-flex items-center"
+              className="h-10 px-4 rounded-lg border border-[#DCE4E2] text-[#153548] font-medium text-sm inline-flex items-center"
             >
               {GU_DICT.products.clear}
             </Link>
@@ -151,13 +151,13 @@ export default async function GujaratiProductsPage({
                   <div className="mt-5 flex gap-2">
                     <Link
                       href={`/products/${product.category.slug}/${product.slug}`}
-                      className="flex-1 h-11 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center justify-center"
+                      className="flex-1 h-10 rounded-lg border border-[#153548] text-[#153548] text-sm font-semibold inline-flex items-center justify-center"
                     >
                       {GU_DICT.products.viewDetails}
                     </Link>
                     <Link
                       href={`/products/${product.category.slug}/${product.slug}#enquire`}
-                      className="flex-1 h-11 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center justify-center"
+                      className="flex-1 h-10 rounded-lg bg-[#16745B] text-white text-sm font-semibold inline-flex items-center justify-center"
                     >
                       {GU_DICT.products.enquire}
                     </Link>

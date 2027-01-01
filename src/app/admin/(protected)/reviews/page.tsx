@@ -24,7 +24,30 @@ export default async function AdminReviewsPage() {
         </p>
       </div>
 
-      <div className="bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
+      <div className="md:hidden space-y-3">
+        {reviews.map((r) => (
+          <div key={r.id} className="bg-white border border-[#DCE4E2] rounded-xl p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-sm text-[#172B36]">{r.customerName}</span>
+              <span
+                className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                  r.isApproved
+                    ? "bg-[#166B51]/15 text-[#166B51]"
+                    : "bg-[#C5A063]/20 text-[#153548]"
+                }`}
+              >
+                {r.isApproved ? "Approved" : "Pending"}
+              </span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-[#52646C]">
+              <span>Rating: {r.rating} / 5</span>
+              <span>Source: {r.source}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden md:block bg-white border border-[#DCE4E2] rounded-xl overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-[#F6F7F4] border-b border-[#DCE4E2] text-[#153548]">
             <tr>
